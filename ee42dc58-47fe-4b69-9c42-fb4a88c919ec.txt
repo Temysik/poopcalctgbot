@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Био-Калькулятор</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #ffffff);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #f3f4f6);
+            --text-color: var(--tg-theme-text-color, #111827);
+            --hint-color: var(--tg-theme-hint-color, #6b7280);
+            --danger-color: #ef4444;
+
+            /* Цвета активной вкладки (меняются через JS) */
+            --theme-primary: #7c4a1e;
+            --theme-gradient: linear-gradient(135deg, #8b5a2b, #5c3a18);
+            --theme-shadow: rgba(124, 74, 30, 0.3);
+        }
+
+        body.pee-mode {
+            --theme-primary: #d97706;
+            --theme-gradient: linear-gradient(135deg, #f59e0b, #d97706);
+            --theme-shadow: rgba(217, 119, 6, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 16px;
+            padding-bottom: 40px;
+            max-width: 480px;
+            margin: 0 auto;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Переключатель вкладок */
+        .tabs {
+            display: flex;
+            background-color: var(--secondary-bg);
+            padding: 4px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--hint-color);
+            padding: 10px 8px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .stats-badge {
+            background-color: var(--secondary-bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--hint-color);
+        }
+
+        /* Блок визуализации эмодзи */
+        .visualizer-card {
+            background-color: var(--secondary-bg);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emoji-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 128px;
+            line-height: 1;
+            user-select: none;
+            margin-bottom: 12px;
+        }
+
+        .emoji-bg {
+            filter: grayscale(100%) opacity(0.18);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-fill {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .emoji-container.shake {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        .emoji-container.flush {
+            animation: flushAnim 0.65s ease-in forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg) scale(1.03); }
+            25% { transform: rotate(-4deg) scale(1.03); }
+            75% { transform: rotate(4deg) scale(1.03); }
+        }
+
+        @keyframes flushAnim {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(720deg); opacity: 0; }
+        }
+
+        .progress-info {
+            text-align: center;
+        }
+
+        .progress-numbers {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .progress-status {
+            font-size: 13px;
+            color: var(--hint-color);
+        }
+
+        .progress-status.warning {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+
+        /* Быстрое добавление */
+        .quick-add {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .quick-add::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            background-color: var(--secondary-bg);
+            border: 1px solid rgba(128, 128, 128, 0.15);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .chip:active {
+            transform: scale(0.95);
+        }
+
+        /* Форма ввода */
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        input {
+            background-color: var(--secondary-bg);
+            border: 1px solid rgba(128, 128, 128, 0.2);
+            color: var(--text-color);
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input[type="text"] {
+            flex: 2;
+            min-width: 0;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            min-width: 85px;
+        }
+
+        .btn-add {
+            background-color: var(--theme-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 0 18px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.25s, transform 0.1s;
+        }
+
+        .btn-add:active {
+            transform: scale(0.95);
+        }
+
+        /* Кнопка сброса */
+        .btn-flush {
+            width: 100%;
+            background: var(--theme-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px var(--theme-shadow);
+            transition: transform 0.15s, opacity 0.2s, box-shadow 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-flush:disabled {
+            opacity: 0.45;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-flush:not(:disabled):active {
+            transform: scale(0.97);
+        }
+
+        /* Список записей */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--hint-color);
+        }
+
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .list-item {
+            background-color: var(--secondary-bg);
+            padding: 12px 14px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .item-meta {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-top: 2px;
+        }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-yield {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--theme-primary);
+        }
+
+        .btn-del {
+            background: none;
+            border: none;
+            color: var(--hint-color);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--hint-color);
+            font-size: 14px;
+            padding: 24px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="tab-poop" onclick="switchTab('poop')">💩 Калькулятор кала</button>
+        <button class="tab-btn" id="tab-pee" onclick="switchTab('pee')">💧 Калькулятор мочи</button>
+    </div>
+
+    <header>
+        <h1 id="pageTitle">💩 Калькулятор кала</h1>
+        <div class="stats-badge">Сбросов: <span id="flushCount">0</span></div>
+    </header>
+
+    <div class="visualizer-card">
+        <div class="emoji-container" id="emojiContainer">
+            <div class="emoji-bg" id="emojiBg">💩</div>
+            <div class="emoji-fill" id="emojiFill">💩</div>
+        </div>
+        <div class="progress-info">
+            <div class="progress-numbers">
+                <span id="currentOutput">0</span> / <span id="normValue">150</span> <span id="unitLabel">г</span>
+            </div>
+            <div class="progress-status" id="statusText">Пока пусто. Пора перекусить!</div>
+        </div>
+    </div>
+
+    <div class="quick-add" id="quickAddContainer"></div>
+
+    <form class="input-group" onsubmit="handleAdd(event)">
+        <input type="text" id="itemName" placeholder="Что съели?" required>
+        <input type="number" id="itemAmount" placeholder="Граммы" min="1" max="5000" required>
+        <button type="submit" class="btn-add">+</button>
+    </form>
+
+    <button class="btn-flush" id="flushBtn" onclick="flushCurrent()" disabled>
+        🚽 Я посрал
+    </button>
+
+    <div class="history-header">
+        <span id="historyLabel">Съедено с последнего раза</span>
+        <span id="totalInputWeight">0 г еды</span>
+    </div>
+
+    <ul class="item-list" id="itemList"></ul>
+
+    <script>
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
+
+        // Конфигурация режимов:
+        // Кал: среднесуточная норма ~150 г (выход ~20% от веса еды)
+        // Моча: среднесуточный объем ~1500 мл (выход ~75% от выпитой жидкости)
+        const MODES = {
+            poop: {
+                title: '💩 Калькулятор кала',
+                emoji: '💩',
+                norm: 150,
+                conversion: 0.20,
+                unit: 'г',
+                inputUnit: 'г еды',
+                inputVerb: 'Съедено',
+                namePlaceholder: 'Что съели?',
+                amountPlaceholder: 'Граммы',
+                flushBtnText: '🚽 Я посрал',
+                historyLabel: 'Съедено с последнего раза',
+                statusEmpty: 'Пока пусто. Пора перекусить!',
+                statusLow: (p) => `Заполнено на ${p}% — процесс идет`,
+                statusHigh: (p) => `Заполнено на ${p}% — скоро на выход`,
+                statusFull: 'Критическая масса! Пора в туалет 🚨',
+                storageKey: 'poop_entries',
+                flushKey: 'poop_flushes',
+                presets: [
+                    { label: '☕ Кофе + бутер (200г)', name: '☕ Кофе с бутербродом', amount: 200 },
+                    { label: '🍲 Обед (450г)', name: '🍲 Плотный обед', amount: 450 },
+                    { label: '🌯 Шаурма (400г)', name: '🌯 Шаурма', amount: 400 },
+                    { label: '🥗 Салат (250г)', name: '🥗 Салат с овощами', amount: 250 },
+                    { label: '🍎 Перекус (150г)', name: '🍎 Перекус', amount: 150 }
+                ]
+            },
+            pee: {
+                title: '💧 Калькулятор мочи',
+                emoji: '💧',
+                norm: 1500,
+                conversion: 0.75,
+                unit: 'мл',
+                inputUnit: 'мл жидкости',
+                inputVerb: 'Выпито',
+                namePlaceholder: 'Что выпили?',
+                amountPlaceholder: 'Миллилитры',
+                flushBtnText: '🚽 Я поссал',
+                historyLabel: 'Выпито с последнего раза',
+                statusEmpty: 'Пузырь пуст. Пора попить водички!',
+                statusLow: (p) => `Заполнено на ${p}% — всё спокойно`,
+                statusHigh: (p) => `Заполнено на ${p}% — уже поджимает`,
+                statusFull: 'Пузырь переполнен! Срочно в туалет 🚨',
+                storageKey: 'pee_entries',
+                flushKey: 'pee_flushes',
+                presets: [
+                    { label: '🥛 Стакан воды (250мл)', name: '🥛 Стакан воды', amount: 250 },
+                    { label: '☕ Кофе / Чай (300мл)', name: '☕ Кофе / Чай', amount: 300 },
+                    { label: '🥤 Газировка / Сок (330мл)', name: '🥤 Газировка / Сок', amount: 330 },
+                    { label: '🍺 Пиво (500мл)', name: '🍺 Бокал пива', amount: 500 },
+                    { label: '🍲 Суп / Бульон (350мл)', name: '🍲 Тарелка супа', amount: 350 }
+                ]
+            }
+        };
+
+        let currentTab = localStorage.getItem('active_bio_tab') || 'poop';
+
+        let state = {
+            poop: {
+                entries: JSON.parse(localStorage.getItem(MODES.poop.storageKey) || '[]'),
+                flushes: parseInt(localStorage.getItem(MODES.poop.flushKey) || '0', 10)
+            },
+            pee: {
+                entries: JSON.parse(localStorage.getItem(MODES.pee.storageKey) || '[]'),
+                flushes: parseInt(localStorage.getItem(MODES.pee.flushKey) || '0', 10)
+            }
+        };
+
+        const emojiFill = document.getElementById('emojiFill');
+        const emojiBg = document.getElementById('emojiBg');
+        const emojiContainer = document.getElementById('emojiContainer');
+        const currentOutputEl = document.getElementById('currentOutput');
+        const normValueEl = document.getElementById('normValue');
+        const unitLabelEl = document.getElementById('unitLabel');
+        const statusTextEl = document.getElementById('statusText');
+        const itemListEl = document.getElementById('itemList');
+        const totalInputWeightEl = document.getElementById('totalInputWeight');
+        const flushCountEl = document.getElementById('flushCount');
+        const flushBtn = document.getElementById('flushBtn');
+        const quickAddContainer = document.getElementById('quickAddContainer');
+        const itemNameInput = document.getElementById('itemName');
+        const itemAmountInput = document.getElementById('itemAmount');
+
+        function haptic(type = 'light') {
+            if (tg?.HapticFeedback) {
+                if (type === 'success') {
+                    tg.HapticFeedback.notificationOccurred('success');
+                } else if (type === 'selection') {
+                    tg.HapticFeedback.selectionChanged();
+                } else {
+                    tg.HapticFeedback.impactOccurred(type);
+                }
+            }
+        }
+
+        function saveState(tab) {
+            const cfg = MODES[tab];
+            localStorage.setItem(cfg.storageKey, JSON.stringify(state[tab].entries));
+            localStorage.setItem(cfg.flushKey, state[tab].flushes.toString());
+        }
+
+        function switchTab(tab) {
+            if (currentTab === tab) return;
+            currentTab = tab;
+            localStorage.setItem('active_bio_tab', tab);
+            haptic('selection');
+            render();
+        }
+
+        function addEntry(name, amount) {
+            const cfg = MODES[currentTab];
+            const output = Math.max(1, Math.round(amount * cfg.conversion));
+
+            state[currentTab].entries.unshift({
+                id: Date.now(),
+                name: name.trim(),
+                amount: Number(amount),
+                output
+            });
+
+            haptic('medium');
+            saveState(currentTab);
+            render();
+        }
+
+        function handleAdd(e) {
+            e.preventDefault();
+            const name = itemNameInput.value;
+            const amount = parseInt(itemAmountInput.value, 10);
+
+            if (!name || isNaN(amount) || amount <= 0) return;
+
+            addEntry(name, amount);
+            itemNameInput.value = '';
+            itemAmountInput.value = '';
+            itemNameInput.focus();
+        }
+
+        function deleteEntry(id) {
+            state[currentTab].entries = state[currentTab].entries.filter(item => item.id !== id);
+            haptic('light');
+            saveState(currentTab);
+            render();
+        }
+
+        function flushCurrent() {
+            const tab = currentTab;
+            if (state[tab].entries.length === 0) return;
+
+            haptic('success');
+            emojiContainer.classList.remove('shake');
+            emojiContainer.classList.add('flush');
+
+            setTimeout(() => {
+                state[tab].entries = [];
+                state[tab].flushes += 1;
+                saveState(tab);
+                emojiContainer.classList.remove('flush');
+                render();
+            }, 600);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function render() {
+            const cfg = MODES[currentTab];
+            const data = state[currentTab];
+
+            // Переключение темы и активной вкладки
+            document.body.className = currentTab === 'pee' ? 'pee-mode' : '';
+            document.getElementById('tab-poop').classList.toggle('active', currentTab === 'poop');
+            document.getElementById('tab-pee').classList.toggle('active', currentTab === 'pee');
+
+            // Заголовки, эмодзи, кнопки
+            document.getElementById('pageTitle').textContent = cfg.title;
+            emojiBg.textContent = cfg.emoji;
+            emojiFill.textContent = cfg.emoji;
+            normValueEl.textContent = cfg.norm;
+            unitLabelEl.textContent = cfg.unit;
+            itemNameInput.placeholder = cfg.namePlaceholder;
+            itemAmountInput.placeholder = cfg.amountPlaceholder;
+            flushBtn.textContent = cfg.flushBtnText;
+            document.getElementById('historyLabel').textContent = cfg.historyLabel;
+
+            // Быстрые кнопки
+            quickAddContainer.innerHTML = cfg.presets.map(p => `
+                <button class="chip" onclick="addEntry('${escapeHtml(p.name)}', ${p.amount})">${p.label}</button>
+            `).join('');
+
+            // Подсчеты
+            const totalInput = data.entries.reduce((sum, item) => sum + item.amount, 0);
+            const totalOutput = data.entries.reduce((sum, item) => sum + item.output, 0);
+            const percent = Math.min(100, Math.round((totalOutput / cfg.norm) * 100));
+
+            // Заполнение эмодзи снизу вверх
+            const insetTop = 100 - percent;
+            emojiFill.style.clipPath = `inset(${insetTop}% 0 0 0)`;
+
+            // Тряска при 100%+
+            if (totalOutput >= cfg.norm) {
+                emojiContainer.classList.add('shake');
+            } else {
+                emojiContainer.classList.remove('shake');
+            }
+
+            currentOutputEl.textContent = totalOutput;
+            totalInputWeightEl.textContent = `${totalInput} ${cfg.inputUnit}`;
+            flushCountEl.textContent = data.flushes;
+            flushBtn.disabled = data.entries.length === 0;
+
+            if (totalOutput === 0) {
+                statusTextEl.textContent = cfg.statusEmpty;
+                statusTextEl.className = 'progress-status';
+            } else if (percent < 50) {
+                statusTextEl.textContent = cfg.statusLow(percent);
+                statusTextEl.className = 'progress-status';
+            } else if (percent < 100) {
+                statusTextEl.textContent = cfg.statusHigh(percent);
+                statusTextEl.className = 'progress-status';
+            } else {
+                statusTextEl.textContent = cfg.statusFull;
+                statusTextEl.className = 'progress-status warning';
+            }
+
+            // Список записей
+            if (data.entries.length === 0) {
+                itemListEl.innerHTML = '<li class="empty-state">Записей пока нет</li>';
+                return;
+            }
+
+            itemListEl.innerHTML = data.entries.map(item => `
+                <li class="list-item">
+                    <div>
+                        <div class="item-name">${escapeHtml(item.name)}</div>
+                        <div class="item-meta">${cfg.inputVerb}: ${item.amount} ${cfg.unit}</div>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-yield">+${item.output} ${cfg.unit} ${cfg.emoji}</span>
+                        <button class="btn-del" onclick="deleteEntry(${item.id})" title="Удалить">✕</button>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        render();
+    </script>
+</body>
+</html>
