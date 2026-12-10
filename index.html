@@ -52,8 +52,8 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            padding: 14px;
-            padding-bottom: 48px;
+            padding: 12px;
+            padding-bottom: 52px;
             max-width: 480px;
             margin: 0 auto;
             transition: background-color 0.25s, color 0.25s;
@@ -66,17 +66,24 @@
             padding: 4px;
             border-radius: 16px;
             margin-bottom: 14px;
-            gap: 4px;
+            gap: 3px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
         }
 
         .tab-btn {
             flex: 1;
+            min-width: fit-content;
             border: none;
             background: transparent;
             color: var(--hint-color);
-            padding: 9px 4px;
+            padding: 9px 7px;
             border-radius: 12px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -84,6 +91,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            white-space: nowrap;
         }
 
         .tab-btn.active {
@@ -130,8 +138,8 @@
 
         .emoji-container {
             position: relative;
-            width: 144px;
-            height: 144px;
+            width: 150px;
+            height: 150px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -163,9 +171,18 @@
         }
 
         .poop-svg {
-            width: 124px;
-            height: 124px;
+            width: 132px;
+            height: 132px;
             display: block;
+        }
+
+        @keyframes rainbowHue {
+            0% { filter: hue-rotate(0deg) saturate(1.4); }
+            100% { filter: hue-rotate(360deg) saturate(1.4); }
+        }
+
+        .rainbow-anim {
+            animation: rainbowHue 3s linear infinite;
         }
 
         .emoji-container.shake {
@@ -422,6 +439,119 @@
             padding: 18px 0;
         }
 
+        /* Мини-игры */
+        .game-card {
+            background-color: var(--secondary-bg);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .game-mode-switch {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .game-mode-btn {
+            flex: 1;
+            padding: 9px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .game-mode-btn.active {
+            border-color: var(--theme-primary);
+            background: var(--theme-gradient);
+            color: #ffffff;
+        }
+
+        .game-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--bg-color);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .game-mystery-box {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .game-hint {
+            font-size: 13px;
+            color: var(--hint-color);
+            text-align: center;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .game-opt-btn {
+            background-color: var(--bg-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 14px;
+            padding: 13px 10px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .game-opt-btn:active {
+            transform: scale(0.96);
+        }
+
+        .game-opt-btn.correct {
+            border-color: #16a34a;
+            background-color: rgba(22, 163, 74, 0.16);
+            color: #16a34a;
+        }
+
+        .game-opt-btn.wrong {
+            border-color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.16);
+            color: #ef4444;
+        }
+
+        .game-result {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            min-height: 22px;
+            margin-bottom: 10px;
+        }
+
+        .btn-next-round {
+            width: 100%;
+            background: var(--theme-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         /* Ачивки */
         .ach-summary {
             background-color: var(--secondary-bg);
@@ -469,7 +599,7 @@
         }
 
         .ach-card.locked {
-            opacity: 0.52;
+            opacity: 0.56;
         }
 
         .ach-icon {
@@ -493,6 +623,13 @@
             font-size: 12px;
             color: var(--hint-color);
             margin-top: 2px;
+        }
+
+        .ach-reward {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--theme-primary);
+            margin-top: 4px;
         }
 
         .ach-tag {
@@ -537,8 +674,8 @@
             border: 2px solid transparent;
             color: var(--text-color);
             border-radius: 14px;
-            padding: 10px 8px;
-            font-size: 13px;
+            padding: 10px 6px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -546,11 +683,23 @@
             align-items: center;
             gap: 4px;
             transition: all 0.15s ease;
+            position: relative;
         }
 
         .option-btn.selected {
             border-color: var(--theme-primary);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .option-btn.locked-opt {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .lock-sub {
+            font-size: 10px;
+            color: var(--hint-color);
+            font-weight: 500;
         }
 
         .color-dot {
@@ -559,6 +708,10 @@
             border-radius: 50%;
             border: 2px solid rgba(255, 255, 255, 0.6);
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .rainbow-dot {
+            background: linear-gradient(135deg, #ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7);
         }
 
         .face-preview {
@@ -644,6 +797,15 @@
             cursor: pointer;
         }
 
+        /* Превью-окно карточки */
+        .preview-img {
+            width: 100%;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -654,6 +816,7 @@
     <div class="tabs">
         <button class="tab-btn active" id="tab-poop" onclick="switchTab('poop')">💩 Кал</button>
         <button class="tab-btn" id="tab-pee" onclick="switchTab('pee')">💧 Моча</button>
+        <button class="tab-btn" id="tab-games" onclick="switchTab('games')">🎮 Мини-игры</button>
         <button class="tab-btn" id="tab-ach" onclick="switchTab('achievements')">🏆 Ачивки</button>
         <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">⚙️ Настр.</button>
     </div>
@@ -679,7 +842,7 @@
 
             <div class="social-row">
                 <button class="btn-social" onclick="shareToTelegram()">📤 Поделиться</button>
-                <button class="btn-social" onclick="downloadMemeCard()">🖼️ Карточка</button>
+                <button class="btn-social" onclick="generateAndShowCard()">🖼️ Карточка</button>
             </div>
             <div class="share-toast" id="shareToast"></div>
         </div>
@@ -708,11 +871,38 @@
         <ul class="item-list" id="logList"></ul>
     </div>
 
+    <!-- ЭКРАН МИНИ-ИГР -->
+    <div id="gamesView" class="hidden">
+        <header>
+            <h1>🎮 Угадай объём</h1>
+            <div class="stats-badge">Угадано: <span id="gameScoreBadge">0</span></div>
+        </header>
+
+        <div class="game-card">
+            <div class="game-mode-switch">
+                <button class="game-mode-btn active" id="gmode-poop" onclick="setGameMode('poop')">💩 Кал (г)</button>
+                <button class="game-mode-btn" id="gmode-pee" onclick="setGameMode('pee')">💧 Моча (мл)</button>
+            </div>
+
+            <div class="game-visual">
+                <div class="game-mystery-box">
+                    <div class="layer-bg" id="gameLayerBg"></div>
+                    <div class="layer-fill" id="gameLayerFill"></div>
+                </div>
+                <div class="game-hint" id="gameHintText">Посмотрите на уровень заполнения и угадайте точный объём!</div>
+            </div>
+
+            <div class="game-options" id="gameOptions"></div>
+            <div class="game-result" id="gameResultText"></div>
+            <button class="btn-next-round hidden" id="nextRoundBtn" onclick="startNewGameRound()">Следующий раунд ➡️</button>
+        </div>
+    </div>
+
     <!-- ЭКРАН АЧИВОК -->
     <div id="achievementsView" class="hidden">
         <header>
             <h1>🏆 Достижения</h1>
-            <div class="stats-badge" id="achCounterBadge">0 / 7</div>
+            <div class="stats-badge" id="achCounterBadge">0 / 8</div>
         </header>
 
         <div class="ach-summary">
@@ -742,8 +932,14 @@
 
         <div class="settings-section">
             <div class="settings-title">Цвет какашки</div>
-            <div class="settings-desc">Изменяет оттенок заполнения в калькуляторе кала</div>
+            <div class="settings-desc">Новые цвета открываются за выполнение ачивок</div>
             <div class="option-grid" id="poopColorOptions"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-title">Головной убор</div>
+            <div class="settings-desc">Наденьте шапку, корону или нимб — открывается за ачивки</div>
+            <div class="option-grid" id="poopHatOptions"></div>
         </div>
 
         <div class="settings-section">
@@ -754,7 +950,7 @@
 
         <div class="settings-section">
             <div class="settings-title">Символ вместо капли мочи</div>
-            <div class="settings-desc">Капля, стакан или унитаз — заполняются снизу вверх</div>
+            <div class="settings-desc">Капля, стакан, туалет или бонусные символы за ачивки</div>
             <div class="option-grid" id="peeSymbolOptions"></div>
         </div>
     </div>
@@ -769,6 +965,20 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ГОТОВОЙ КАРТОЧКИ -->
+    <div class="modal-backdrop hidden" id="cardModal" onclick="handleCardBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-title">🖼️ Карточка готова</div>
+            <div class="modal-sub">Если автоскачивание заблокировано в Telegram, зажмите картинку ниже и нажмите «Сохранить»</div>
+            <img id="cardPreviewImg" class="preview-img" alt="Карточка статистики">
+            <div class="social-row" style="margin-bottom: 8px;">
+                <button class="btn-social" onclick="triggerCardDownload()">⬇️ Скачать PNG</button>
+                <button class="btn-social" onclick="shareToTelegram()">📤 Отправить текст</button>
+            </div>
+            <button class="modal-cancel" onclick="closeCardModal()">Закрыть</button>
+        </div>
+    </div>
+
     <canvas id="cardCanvas" width="800" height="460" class="hidden"></canvas>
 
     <script>
@@ -778,13 +988,80 @@
             tg.expand();
         }
 
+        const ACHIEVEMENTS = [
+            {
+                id: 'first_flush',
+                icon: '🥉',
+                title: 'Первопроходец',
+                desc: 'Сделайте свой первый сброс',
+                rewardText: 'Награда: цвет «Оливка»'
+            },
+            {
+                id: 'sniper',
+                icon: '🎯',
+                title: 'Снайпер нормы',
+                desc: 'Сброс при заполнении от 95% до 105%',
+                rewardText: 'Награда: 🎩 Цилиндр'
+            },
+            {
+                id: 'overfill',
+                icon: '💣',
+                title: 'Критическая масса',
+                desc: 'Доведите выход до 150% от нормы',
+                rewardText: 'Награда: цвет «Золото»'
+            },
+            {
+                id: 'hydra',
+                icon: '🌊',
+                title: 'Водохлёб',
+                desc: 'Накопите 1500+ мл жидкости за один цикл',
+                rewardText: 'Награда: символ 🍺 Кружка'
+            },
+            {
+                id: 'feast',
+                icon: '🍖',
+                title: 'Плотный зажор',
+                desc: 'Накопите 1000+ г еды за один цикл',
+                rewardText: 'Награда: 🧢 Кепка'
+            },
+            {
+                id: 'inspector',
+                icon: '🔬',
+                title: 'Контроль качества',
+                desc: 'Сделайте 5 оценок при сбросах',
+                rewardText: 'Награда: 😇 Нимб'
+            },
+            {
+                id: 'gamer',
+                icon: '🎮',
+                title: 'Глаз-алмаз',
+                desc: 'Угадайте объём 3 раза в мини-игре',
+                rewardText: 'Награда: 🌈 Радужный перелив'
+            },
+            {
+                id: 'veteran',
+                icon: '👑',
+                title: 'Завсегдатай',
+                desc: 'Сделайте суммарно 10 сбросов',
+                rewardText: 'Награда: 👑 Корона'
+            }
+        ];
+
         const POOP_COLORS = [
-            { id: 'classic', label: 'Классика', hex: '#7c4a1e', dark: '#543011' },
-            { id: 'choco', label: 'Шоколад', hex: '#4a2511', dark: '#2d1508' },
-            { id: 'caramel', label: 'Карамель', hex: '#b46928', dark: '#7c4516' },
-            { id: 'olive', label: 'Оливка', hex: '#6b7028', dark: '#454818' },
-            { id: 'gold', label: 'Золото', hex: '#d99b16', dark: '#996b09' },
-            { id: 'plum', label: 'Слива', hex: '#6d3b6e', dark: '#462247' }
+            { id: 'classic', label: 'Классика', hex: '#7c4a1e', dark: '#543011', reqAch: null },
+            { id: 'choco', label: 'Шоколад', hex: '#4a2511', dark: '#2d1508', reqAch: null },
+            { id: 'caramel', label: 'Карамель', hex: '#b46928', dark: '#7c4516', reqAch: null },
+            { id: 'olive', label: 'Оливка', hex: '#6b7028', dark: '#454818', reqAch: 'first_flush' },
+            { id: 'gold', label: 'Золото', hex: '#eab308', dark: '#a16207', reqAch: 'overfill' },
+            { id: 'rainbow', label: 'Радуга 🌈', hex: '#ec4899', dark: '#9d174d', rainbow: true, reqAch: 'gamer' }
+        ];
+
+        const POOP_HATS = [
+            { id: 'none', label: 'Без убора', icon: '∅', reqAch: null },
+            { id: 'cap', label: 'Кепка', icon: '🧢', reqAch: 'feast' },
+            { id: 'tophat', label: 'Цилиндр', icon: '🎩', reqAch: 'sniper' },
+            { id: 'halo', label: 'Нимб', icon: '😇', reqAch: 'inspector' },
+            { id: 'crown', label: 'Корона', icon: '👑', reqAch: 'veteran' }
         ];
 
         const POOP_FACES = [
@@ -797,60 +1074,16 @@
         ];
 
         const PEE_SYMBOLS = [
-            { id: 'drop', label: 'Капля', glyph: '💧' },
-            { id: 'glass', label: 'Стакан', glyph: '🥛' },
-            { id: 'toilet', label: 'Туалет', glyph: '🚽' }
+            { id: 'drop', label: 'Капля', glyph: '💧', reqAch: null },
+            { id: 'glass', label: 'Стакан', glyph: '🥛', reqAch: null },
+            { id: 'toilet', label: 'Туалет', glyph: '🚽', reqAch: null },
+            { id: 'beer', label: 'Кружка', glyph: '🍺', reqAch: 'hydra' }
         ];
 
         const THEMES = [
             { id: 'auto', label: 'Авто', icon: '📱' },
             { id: 'light', label: 'Светлая', icon: '☀️' },
             { id: 'dark', label: 'Тёмная', icon: '🌙' }
-        ];
-
-        const ACHIEVEMENTS = [
-            {
-                id: 'first_flush',
-                icon: '🥉',
-                title: 'Первопроходец',
-                desc: 'Сделайте свой первый сброс в любом калькуляторе'
-            },
-            {
-                id: 'sniper',
-                icon: '🎯',
-                title: 'Снайпер нормы',
-                desc: 'Сделайте сброс при заполнении от 95% до 105%'
-            },
-            {
-                id: 'overfill',
-                icon: '💣',
-                title: 'Критическая масса',
-                desc: 'Доведите выход до 150% от нормы или выше'
-            },
-            {
-                id: 'hydra',
-                icon: '🌊',
-                title: 'Водохлёб',
-                desc: 'Накопите 1500+ мл жидкости за один цикл'
-            },
-            {
-                id: 'feast',
-                icon: '🍖',
-                title: 'Плотный зажор',
-                desc: 'Накопите 1000+ г еды за один цикл'
-            },
-            {
-                id: 'inspector',
-                icon: '🔬',
-                title: 'Контроль качества',
-                desc: 'Сделайте 5 оценок шкалы/цвета при сбросах'
-            },
-            {
-                id: 'veteran',
-                icon: '👑',
-                title: 'Завсегдатай',
-                desc: 'Сделайте суммарно 10 сбросов'
-            }
         ];
 
         const MODES = {
@@ -879,6 +1112,7 @@
                 statusFull: 'Критическая масса! Пора в туалет 🚨',
                 storageKey: 'poop_entries',
                 flushKey: 'poop_flushes',
+                totalVolKey: 'poop_total_volume',
                 logKey: 'poop_flush_logs',
                 presets: [
                     { label: '☕ Кофе + бутер (200г)', name: '☕ Кофе с бутербродом', amount: 200 },
@@ -913,6 +1147,7 @@
                 statusFull: 'Пузырь переполнен! Срочно в туалет 🚨',
                 storageKey: 'pee_entries',
                 flushKey: 'pee_flushes',
+                totalVolKey: 'pee_total_volume',
                 logKey: 'pee_flush_logs',
                 presets: [
                     { label: '🥛 Стакан воды (250мл)', name: '🥛 Стакан воды', amount: 250 },
@@ -925,7 +1160,7 @@
         };
 
         let activeTab = localStorage.getItem('active_bio_tab') || 'poop';
-        if (!['poop', 'pee', 'achievements', 'settings'].includes(activeTab)) activeTab = 'poop';
+        if (!['poop', 'pee', 'games', 'achievements', 'settings'].includes(activeTab)) activeTab = 'poop';
 
         let lastTrackerTab = localStorage.getItem('last_tracker_tab') || 'poop';
         if (!['poop', 'pee'].includes(lastTrackerTab)) lastTrackerTab = 'poop';
@@ -933,27 +1168,42 @@
         let prefs = {
             theme: localStorage.getItem('bio_theme') || 'auto',
             poopColor: localStorage.getItem('bio_poop_color') || 'classic',
+            poopHat: localStorage.getItem('bio_poop_hat') || 'none',
             poopFace: localStorage.getItem('bio_poop_face') || 'classic',
             peeSymbol: localStorage.getItem('bio_pee_symbol') || 'drop'
         };
 
         let unlockedAch = JSON.parse(localStorage.getItem('bio_unlocked_ach') || '[]');
         let ratedCount = parseInt(localStorage.getItem('bio_rated_count') || '0', 10);
+        let gameWins = parseInt(localStorage.getItem('bio_game_wins') || '0', 10);
 
         let state = {
             poop: {
                 entries: JSON.parse(localStorage.getItem(MODES.poop.storageKey) || '[]'),
                 flushes: parseInt(localStorage.getItem(MODES.poop.flushKey) || '0', 10),
+                totalVolume: parseInt(localStorage.getItem(MODES.poop.totalVolKey) || '0', 10),
                 logs: JSON.parse(localStorage.getItem(MODES.poop.logKey) || '[]')
             },
             pee: {
                 entries: JSON.parse(localStorage.getItem(MODES.pee.storageKey) || '[]'),
                 flushes: parseInt(localStorage.getItem(MODES.pee.flushKey) || '0', 10),
+                totalVolume: parseInt(localStorage.getItem(MODES.pee.totalVolKey) || '0', 10),
                 logs: JSON.parse(localStorage.getItem(MODES.pee.logKey) || '[]')
             }
         };
 
+        // Состояние мини-игры
+        let gameState = {
+            mode: 'poop',
+            targetVolume: 0,
+            options: [],
+            answered: false
+        };
+
+        let lastGeneratedCardDataUrl = '';
+
         const trackerView = document.getElementById('trackerView');
+        const gamesView = document.getElementById('gamesView');
         const achievementsView = document.getElementById('achievementsView');
         const settingsView = document.getElementById('settingsView');
         const layerBg = document.getElementById('layerBg');
@@ -973,11 +1223,14 @@
         const itemAmountInput = document.getElementById('itemAmount');
         const shareToastEl = document.getElementById('shareToast');
         const flushModal = document.getElementById('flushModal');
+        const cardModal = document.getElementById('cardModal');
 
         function haptic(type = 'light') {
             if (tg?.HapticFeedback) {
                 if (type === 'success') {
                     tg.HapticFeedback.notificationOccurred('success');
+                } else if (type === 'error') {
+                    tg.HapticFeedback.notificationOccurred('error');
                 } else if (type === 'selection') {
                     tg.HapticFeedback.selectionChanged();
                 } else {
@@ -991,21 +1244,24 @@
             clearTimeout(showToast._t);
             showToast._t = setTimeout(() => {
                 shareToastEl.textContent = '';
-            }, 2600);
+            }, 3000);
         }
 
         function saveState(tab) {
             const cfg = MODES[tab];
             localStorage.setItem(cfg.storageKey, JSON.stringify(state[tab].entries));
             localStorage.setItem(cfg.flushKey, state[tab].flushes.toString());
+            localStorage.setItem(cfg.totalVolKey, state[tab].totalVolume.toString());
             localStorage.setItem(cfg.logKey, JSON.stringify(state[tab].logs));
             localStorage.setItem('bio_unlocked_ach', JSON.stringify(unlockedAch));
             localStorage.setItem('bio_rated_count', ratedCount.toString());
+            localStorage.setItem('bio_game_wins', gameWins.toString());
         }
 
         function savePrefs() {
             localStorage.setItem('bio_theme', prefs.theme);
             localStorage.setItem('bio_poop_color', prefs.poopColor);
+            localStorage.setItem('bio_poop_hat', prefs.poopHat);
             localStorage.setItem('bio_poop_face', prefs.poopFace);
             localStorage.setItem('bio_pee_symbol', prefs.peeSymbol);
         }
@@ -1018,12 +1274,29 @@
             }
         }
 
+        function isItemUnlocked(reqAch) {
+            if (!reqAch) return true;
+            return unlockedAch.includes(reqAch);
+        }
+
+        function getAchTitle(achId) {
+            const found = ACHIEVEMENTS.find(a => a.id === achId);
+            return found ? found.title : 'ачивку';
+        }
+
         function getPoopColorObj() {
-            return POOP_COLORS.find(c => c.id === prefs.poopColor) || POOP_COLORS[0];
+            const found = POOP_COLORS.find(c => c.id === prefs.poopColor) || POOP_COLORS[0];
+            return isItemUnlocked(found.reqAch) ? found : POOP_COLORS[0];
+        }
+
+        function getPoopHatObj() {
+            const found = POOP_HATS.find(h => h.id === prefs.poopHat) || POOP_HATS[0];
+            return isItemUnlocked(found.reqAch) ? found : POOP_HATS[0];
         }
 
         function getPeeSymbolObj() {
-            return PEE_SYMBOLS.find(s => s.id === prefs.peeSymbol) || PEE_SYMBOLS[0];
+            const found = PEE_SYMBOLS.find(s => s.id === prefs.peeSymbol) || PEE_SYMBOLS[0];
+            return isItemUnlocked(found.reqAch) ? found : PEE_SYMBOLS[0];
         }
 
         function grantAch(id) {
@@ -1031,7 +1304,7 @@
                 unlockedAch.push(id);
                 const found = ACHIEVEMENTS.find(a => a.id === id);
                 if (found) {
-                    showToast(`🏆 Ачивка: ${found.title}!`);
+                    showToast(`🏆 Открыто: ${found.title}!`);
                 }
             }
         }
@@ -1056,51 +1329,77 @@
             if (totalFlushes >= 10) grantAch('veteran');
         }
 
-        function buildPoopSvg(colorHex, darkHex, faceId) {
+        function buildPoopSvg(colorHex, darkHex, faceId, hatId, isRainbow = false) {
+            let hatSvg = '';
+            if (hatId === 'crown') {
+                hatSvg = `
+                    <path d="M 38 22 L 42 8 L 54 16 L 66 8 L 70 22 Z" fill="#facc15" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="42" cy="8" r="2" fill="#ef4444"/>
+                    <circle cx="54" cy="14" r="2" fill="#3b82f6"/>
+                    <circle cx="66" cy="8" r="2" fill="#22c55e"/>
+                `;
+            } else if (hatId === 'tophat') {
+                hatSvg = `
+                    <rect x="41" y="3" width="26" height="16" rx="2" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+                    <rect x="33" y="17" width="42" height="4.5" rx="2" fill="#111827"/>
+                    <rect x="41" y="13" width="26" height="3" fill="#ef4444"/>
+                `;
+            } else if (hatId === 'cap') {
+                hatSvg = `
+                    <path d="M 39 21 C 39 10, 69 10, 69 21 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+                    <path d="M 54 19 L 78 21 C 78 24, 65 24, 54 22 Z" fill="#1d4ed8"/>
+                `;
+            } else if (hatId === 'halo') {
+                hatSvg = `
+                    <ellipse cx="54" cy="9" rx="18" ry="4.5" fill="none" stroke="#facc15" stroke-width="3.2"/>
+                `;
+            }
+
             let faceSvg = '';
             if (faceId === 'classic') {
                 faceSvg = `
-                    <circle cx="43" cy="64" r="4.5" fill="#1f130a"/>
-                    <circle cx="65" cy="64" r="4.5" fill="#1f130a"/>
-                    <path d="M 46 74 Q 54 81 62 74" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <circle cx="43" cy="69" r="4.5" fill="#1f130a"/>
+                    <circle cx="65" cy="69" r="4.5" fill="#1f130a"/>
+                    <path d="M 46 79 Q 54 86 62 79" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
                 `;
             } else if (faceId === 'happy') {
                 faceSvg = `
-                    <path d="M 39 65 Q 43 59 47 65" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-                    <path d="M 61 65 Q 65 59 69 65" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-                    <path d="M 45 73 Q 54 83 63 73 Z" fill="#1f130a"/>
+                    <path d="M 39 70 Q 43 64 47 70" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <path d="M 61 70 Q 65 64 69 70" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <path d="M 45 78 Q 54 88 63 78 Z" fill="#1f130a"/>
                 `;
             } else if (faceId === 'sleepy') {
                 faceSvg = `
-                    <line x1="39" y1="64" x2="47" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
-                    <line x1="61" y1="64" x2="69" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
-                    <ellipse cx="54" cy="75" rx="4" ry="3" fill="#1f130a"/>
+                    <line x1="39" y1="69" x2="47" y2="69" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="61" y1="69" x2="69" y2="69" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <ellipse cx="54" cy="80" rx="4" ry="3" fill="#1f130a"/>
                 `;
             } else if (faceId === 'angry') {
                 faceSvg = `
-                    <line x1="38" y1="60" x2="48" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
-                    <line x1="70" y1="60" x2="60" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
-                    <circle cx="43" cy="66" r="3.8" fill="#1f130a"/>
-                    <circle cx="65" cy="66" r="3.8" fill="#1f130a"/>
-                    <path d="M 46 78 Q 54 71 62 78" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <line x1="38" y1="65" x2="48" y2="69" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="70" y1="65" x2="60" y2="69" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="43" cy="71" r="3.8" fill="#1f130a"/>
+                    <circle cx="65" cy="71" r="3.8" fill="#1f130a"/>
+                    <path d="M 46 83 Q 54 76 62 83" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
                 `;
             } else if (faceId === 'shock') {
                 faceSvg = `
-                    <circle cx="43" cy="64" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
-                    <circle cx="43" cy="64" r="2.2" fill="#1f130a"/>
-                    <circle cx="65" cy="64" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
-                    <circle cx="65" cy="64" r="2.2" fill="#1f130a"/>
-                    <ellipse cx="54" cy="76" rx="5" ry="6.5" fill="#1f130a"/>
+                    <circle cx="43" cy="69" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
+                    <circle cx="43" cy="69" r="2.2" fill="#1f130a"/>
+                    <circle cx="65" cy="69" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
+                    <circle cx="65" cy="69" r="2.2" fill="#1f130a"/>
+                    <ellipse cx="54" cy="81" rx="5" ry="6.5" fill="#1f130a"/>
                 `;
             }
 
             return `
-                <svg class="poop-svg" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M 54 14 C 61 14, 65 21, 61 28 C 73 29, 80 37, 77 46 C 87 49, 92 59, 88 70 C 85 79, 76 84, 62 84 L 46 84 C 30 84, 20 78, 18 68 C 16 58, 22 49, 32 46 C 29 37, 36 29, 47 28 C 44 21, 48 14, 54 14 Z"
+                <svg class="poop-svg ${isRainbow ? 'rainbow-anim' : ''}" viewBox="0 0 108 112" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 54 20 C 61 20, 65 27, 61 34 C 73 35, 80 43, 77 52 C 87 55, 92 65, 88 76 C 85 85, 76 90, 62 90 L 46 90 C 30 90, 20 84, 18 74 C 16 64, 22 55, 32 52 C 29 43, 36 35, 47 34 C 44 27, 48 20, 54 20 Z"
                           fill="${colorHex}" stroke="${darkHex}" stroke-width="3" stroke-linejoin="round"/>
-                    <path d="M 27 68 C 29 75, 37 78, 48 78 L 63 78 C 72 78, 79 74, 81 68"
+                    <path d="M 27 74 C 29 81, 37 84, 48 84 L 63 84 C 72 84, 79 80, 81 74"
                           fill="none" stroke="${darkHex}" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
                     ${faceSvg}
+                    ${hatSvg}
                 </svg>
             `;
         }
@@ -1117,7 +1416,11 @@
             render();
         }
 
-        function setPref(key, value) {
+        function setPref(key, value, reqAch = null) {
+            if (!isItemUnlocked(reqAch)) {
+                haptic('error');
+                return;
+            }
             prefs[key] = value;
             savePrefs();
             if (key === 'theme') applyTheme();
@@ -1218,6 +1521,7 @@
             setTimeout(() => {
                 data.entries = [];
                 data.flushes += 1;
+                data.totalVolume += outputAtFlush;
                 evaluateFlushAchievements(tab, outputAtFlush);
                 saveState(tab);
                 emojiContainer.classList.remove('flush');
@@ -1225,16 +1529,15 @@
             }, 600);
         }
 
+        // Текст для кнопки Поделиться по запросу пользователя
         function getShareText() {
-            const tab = lastTrackerTab;
-            const cfg = MODES[tab];
-            const data = state[tab];
-            const totalOutput = data.entries.reduce((s, i) => s + i.output, 0);
-            const rawPercent = Math.round((totalOutput / cfg.norm) * 100);
-            const symbol = tab === 'poop' ? '💩' : getPeeSymbolObj().glyph;
-            const modeLabel = tab === 'poop' ? 'Калькулятор кала' : 'Калькулятор мочи';
+            const poopCurrent = state.poop.entries.reduce((s, i) => s + i.output, 0);
+            const peeCurrent = state.pee.entries.reduce((s, i) => s + i.output, 0);
 
-            return `${symbol} ${modeLabel}: ${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%). Сбросов: ${data.flushes}.`;
+            const poopTotal = state.poop.totalVolume + poopCurrent;
+            const peeTotal = state.pee.totalVolume + peeCurrent;
+
+            return `Привет! Я посрал ${state.poop.flushes} раз и общий объем ${poopTotal} г 💩, а поссал ${state.pee.flushes} раз и общий объем ${peeTotal} мл 💧. А сколько ты посрал/поссал?`;
         }
 
         function shareToTelegram() {
@@ -1249,22 +1552,45 @@
             }
         }
 
-        function downloadMemeCard() {
+        // Исправленная генерация карточки (совместимая с мобильным WebView)
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function generateAndShowCard() {
             const tab = lastTrackerTab;
             const cfg = MODES[tab];
             const data = state[tab];
             const totalOutput = data.entries.reduce((s, i) => s + i.output, 0);
             const rawPercent = Math.round((totalOutput / cfg.norm) * 100);
             const colorObj = getPoopColorObj();
+            const hatObj = getPoopHatObj();
             const symbol = tab === 'poop' ? '💩' : getPeeSymbolObj().glyph;
 
             const canvas = document.getElementById('cardCanvas');
             const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, 800, 460);
 
             const grad = ctx.createLinearGradient(0, 0, 800, 460);
             if (tab === 'poop') {
-                grad.addColorStop(0, '#2b180a');
-                grad.addColorStop(1, colorObj.hex);
+                if (colorObj.rainbow) {
+                    grad.addColorStop(0, '#be185d');
+                    grad.addColorStop(0.5, '#7c3aed');
+                    grad.addColorStop(1, '#2563eb');
+                } else {
+                    grad.addColorStop(0, '#2b180a');
+                    grad.addColorStop(1, colorObj.hex);
+                }
             } else {
                 grad.addColorStop(0, '#1e293b');
                 grad.addColorStop(1, '#b45309');
@@ -1272,39 +1598,166 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 800, 460);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-            ctx.beginPath();
-            ctx.roundRect(36, 36, 728, 388, 28);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+            drawRoundedRect(ctx, 36, 36, 728, 388, 28);
             ctx.fill();
 
             ctx.font = '112px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(symbol, 155, 230);
+            ctx.fillText(symbol, 155, 235);
+
+            if (tab === 'poop' && hatObj.id !== 'none') {
+                ctx.font = '56px sans-serif';
+                ctx.fillText(hatObj.icon, 155, 145);
+            }
 
             ctx.fillStyle = '#ffffff';
             ctx.textAlign = 'left';
-            ctx.font = 'bold 38px sans-serif';
-            ctx.fillText(tab === 'poop' ? 'КАЛЬКУЛЯТОР КАЛА' : 'КАЛЬКУЛЯТОР МОЧИ', 265, 125);
+            ctx.font = 'bold 36px sans-serif';
+            ctx.fillText(tab === 'poop' ? 'КАЛЬКУЛЯТОР КАЛА' : 'КАЛЬКУЛЯТОР МОЧИ', 265, 120);
 
-            ctx.font = 'bold 54px sans-serif';
-            ctx.fillText(`${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%)`, 265, 215);
+            ctx.font = 'bold 52px sans-serif';
+            ctx.fillText(`${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%)`, 265, 205);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.font = '26px sans-serif';
-            ctx.fillText(`Сбросов: ${data.flushes}  •  Ачивок: ${unlockedAch.length}/${ACHIEVEMENTS.length}`, 265, 295);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.font = '25px sans-serif';
+            ctx.fillText(`Сбросов: ${data.flushes}  •  Ачивок: ${unlockedAch.length}/${ACHIEVEMENTS.length}`, 265, 285);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
             ctx.font = '20px sans-serif';
-            ctx.fillText('Telegram Mini App • Био-Калькулятор', 265, 355);
+            ctx.fillText('Telegram Mini App • Био-Калькулятор', 265, 350);
 
-            const link = document.createElement('a');
-            link.download = `bio-${tab}-${rawPercent}pct.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
+            lastGeneratedCardDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('cardPreviewImg').src = lastGeneratedCardDataUrl;
 
             haptic('success');
-            showToast('Карточка сохранена!');
+            cardModal.classList.remove('hidden');
+        }
+
+        function triggerCardDownload() {
+            if (!lastGeneratedCardDataUrl) return;
+            const link = document.createElement('a');
+            link.download = `bio-card-${Date.now()}.png`;
+            link.href = lastGeneratedCardDataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Файл отправлен на скачивание');
+        }
+
+        function closeCardModal() {
+            cardModal.classList.add('hidden');
+        }
+
+        function handleCardBackdropClick(e) {
+            if (e.target === cardModal) closeCardModal();
+        }
+
+        // Логика мини-игры «Угадай объём»
+        function setGameMode(mode) {
+            gameState.mode = mode;
+            haptic('selection');
+            startNewGameRound();
+        }
+
+        function startNewGameRound() {
+            const mode = gameState.mode;
+            const norm = MODES[mode].norm;
+            const step = mode === 'poop' ? 15 : 150;
+            const maxUnits = Math.round((norm * 1.4) / step);
+            const randomStep = Math.floor(Math.random() * (maxUnits - 1)) + 1;
+            const target = randomStep * step;
+
+            const distractors = new Set([target]);
+            while (distractors.size < 4) {
+                const offsetSteps = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? -1 : 1);
+                const candidate = Math.max(step, target + offsetSteps * step);
+                distractors.add(candidate);
+            }
+
+            const options = Array.from(distractors).sort((a, b) => a - b);
+
+            gameState = {
+                mode,
+                targetVolume: target,
+                options,
+                answered: false
+            };
+
+            renderGames();
+        }
+
+        function submitGameGuess(chosenValue) {
+            if (gameState.answered) return;
+            gameState.answered = true;
+
+            const isCorrect = chosenValue === gameState.targetVolume;
+            const unit = MODES[gameState.mode].unit;
+            const resEl = document.getElementById('gameResultText');
+
+            if (isCorrect) {
+                gameWins += 1;
+                if (gameWins >= 3) {
+                    grantAch('gamer');
+                }
+                saveState(lastTrackerTab);
+                haptic('success');
+                resEl.style.color = '#16a34a';
+                resEl.textContent = `🎉 Точно в цель! Это ${gameState.targetVolume} ${unit}`;
+            } else {
+                haptic('error');
+                resEl.style.color = '#ef4444';
+                resEl.textContent = `❌ Мимо! Правильный ответ: ${gameState.targetVolume} ${unit}`;
+            }
+
+            document.getElementById('gameScoreBadge').textContent = gameWins;
+            document.getElementById('nextRoundBtn').classList.remove('hidden');
+
+            document.querySelectorAll('.game-opt-btn').forEach(btn => {
+                const val = Number(btn.getAttribute('data-val'));
+                if (val === gameState.targetVolume) {
+                    btn.classList.add('correct');
+                } else if (val === chosenValue) {
+                    btn.classList.add('wrong');
+                }
+            });
+        }
+
+        function renderGames() {
+            const mode = gameState.mode;
+            const cfg = MODES[mode];
+            const poopColor = getPoopColorObj();
+            const poopHat = getPoopHatObj();
+            const peeSymbol = getPeeSymbolObj();
+
+            document.getElementById('gmode-poop').classList.toggle('active', mode === 'poop');
+            document.getElementById('gmode-pee').classList.toggle('active', mode === 'pee');
+            document.getElementById('gameScoreBadge').textContent = gameWins;
+
+            const gBg = document.getElementById('gameLayerBg');
+            const gFill = document.getElementById('gameLayerFill');
+
+            if (mode === 'poop') {
+                gBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace, poopHat.id, false);
+                gFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace, poopHat.id, poopColor.rainbow);
+            } else {
+                gBg.innerHTML = `<span class="emoji-glyph" style="font-size:96px">${peeSymbol.glyph}</span>`;
+                gFill.innerHTML = `<span class="emoji-glyph" style="font-size:96px">${peeSymbol.glyph}</span>`;
+            }
+
+            const pct = Math.min(100, Math.round((gameState.targetVolume / cfg.norm) * 100));
+            gFill.style.clipPath = `inset(${100 - pct}% 0 0 0)`;
+
+            document.getElementById('gameHintText').textContent = `Суточная норма: ${cfg.norm} ${cfg.unit}. Сколько здесь?`;
+            document.getElementById('gameResultText').textContent = '';
+            document.getElementById('nextRoundBtn').classList.add('hidden');
+
+            document.getElementById('gameOptions').innerHTML = gameState.options.map(val => `
+                <button class="game-opt-btn" data-val="${val}" onclick="submitGameGuess(${val})">
+                    ${val} ${cfg.unit}
+                </button>
+            `).join('');
         }
 
         function escapeHtml(str) {
@@ -1330,6 +1783,7 @@
                         <div>
                             <div class="ach-title">${escapeHtml(a.title)}</div>
                             <div class="ach-desc">${escapeHtml(a.desc)}</div>
+                            <div class="ach-reward">${escapeHtml(a.rewardText)}</div>
                         </div>
                         <div class="ach-tag">${isUnlocked ? 'Открыто' : 'Закрыто'}</div>
                     </div>
@@ -1345,12 +1799,33 @@
                 </button>
             `).join('');
 
-            document.getElementById('poopColorOptions').innerHTML = POOP_COLORS.map(c => `
-                <button class="option-btn ${prefs.poopColor === c.id ? 'selected' : ''}" onclick="setPref('poopColor', '${c.id}')">
-                    <span class="color-dot" style="background:${c.hex}"></span>
-                    <span>${c.label}</span>
-                </button>
-            `).join('');
+            document.getElementById('poopColorOptions').innerHTML = POOP_COLORS.map(c => {
+                const unlocked = isItemUnlocked(c.reqAch);
+                const selected = getPoopColorObj().id === c.id;
+                const dotClass = c.rainbow ? 'color-dot rainbow-dot' : 'color-dot';
+                const dotStyle = c.rainbow ? '' : `background:${c.hex}`;
+                return `
+                    <button class="option-btn ${selected ? 'selected' : ''} ${unlocked ? '' : 'locked-opt'}"
+                            onclick="setPref('poopColor', '${c.id}', ${c.reqAch ? `'${c.reqAch}'` : 'null'})">
+                        <span class="${dotClass}" style="${dotStyle}"></span>
+                        <span>${c.label}</span>
+                        ${unlocked ? '' : `<span class="lock-sub">🔒 ${escapeHtml(getAchTitle(c.reqAch))}</span>`}
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('poopHatOptions').innerHTML = POOP_HATS.map(h => {
+                const unlocked = isItemUnlocked(h.reqAch);
+                const selected = getPoopHatObj().id === h.id;
+                return `
+                    <button class="option-btn ${selected ? 'selected' : ''} ${unlocked ? '' : 'locked-opt'}"
+                            onclick="setPref('poopHat', '${h.id}', ${h.reqAch ? `'${h.reqAch}'` : 'null'})">
+                        <span class="face-preview">${h.icon}</span>
+                        <span>${h.label}</span>
+                        ${unlocked ? '' : `<span class="lock-sub">🔒 ${escapeHtml(getAchTitle(h.reqAch))}</span>`}
+                    </button>
+                `;
+            }).join('');
 
             document.getElementById('poopFaceOptions').innerHTML = POOP_FACES.map(f => `
                 <button class="option-btn ${prefs.poopFace === f.id ? 'selected' : ''}" onclick="setPref('poopFace', '${f.id}')">
@@ -1359,27 +1834,36 @@
                 </button>
             `).join('');
 
-            document.getElementById('peeSymbolOptions').innerHTML = PEE_SYMBOLS.map(s => `
-                <button class="option-btn ${prefs.peeSymbol === s.id ? 'selected' : ''}" onclick="setPref('peeSymbol', '${s.id}')">
-                    <span class="face-preview">${s.glyph}</span>
-                    <span>${s.label}</span>
-                </button>
-            `).join('');
+            document.getElementById('peeSymbolOptions').innerHTML = PEE_SYMBOLS.map(s => {
+                const unlocked = isItemUnlocked(s.reqAch);
+                const selected = getPeeSymbolObj().id === s.id;
+                return `
+                    <button class="option-btn ${selected ? 'selected' : ''} ${unlocked ? '' : 'locked-opt'}"
+                            onclick="setPref('peeSymbol', '${s.id}', ${s.reqAch ? `'${s.reqAch}'` : 'null'})">
+                        <span class="face-preview">${s.glyph}</span>
+                        <span>${s.label}</span>
+                        ${unlocked ? '' : `<span class="lock-sub">🔒 ${escapeHtml(getAchTitle(s.reqAch))}</span>`}
+                    </button>
+                `;
+            }).join('');
         }
 
         function render() {
             applyTheme();
 
+            const isGames = activeTab === 'games';
             const isAch = activeTab === 'achievements';
             const isSettings = activeTab === 'settings';
-            const isTracker = !isAch && !isSettings;
+            const isTracker = !isGames && !isAch && !isSettings;
 
             document.getElementById('tab-poop').classList.toggle('active', activeTab === 'poop');
             document.getElementById('tab-pee').classList.toggle('active', activeTab === 'pee');
+            document.getElementById('tab-games').classList.toggle('active', isGames);
             document.getElementById('tab-ach').classList.toggle('active', isAch);
             document.getElementById('tab-settings').classList.toggle('active', isSettings);
 
             trackerView.classList.toggle('hidden', !isTracker);
+            gamesView.classList.toggle('hidden', !isGames);
             achievementsView.classList.toggle('hidden', !isAch);
             settingsView.classList.toggle('hidden', !isSettings);
 
@@ -1387,11 +1871,20 @@
             const cfg = MODES[modeKey];
             const data = state[modeKey];
             const poopColor = getPoopColorObj();
+            const poopHat = getPoopHatObj();
             const peeSymbol = getPeeSymbolObj();
             const activeSymbolGlyph = modeKey === 'poop' ? '💩' : peeSymbol.glyph;
 
             document.body.classList.toggle('pee-mode', modeKey === 'pee');
 
+            if (isGames) {
+                if (gameState.targetVolume === 0) {
+                    startNewGameRound();
+                } else {
+                    renderGames();
+                }
+                return;
+            }
             if (isAch) {
                 renderAchievements();
                 return;
@@ -1406,8 +1899,8 @@
                 : `${activeSymbolGlyph} Калькулятор мочи`;
 
             if (modeKey === 'poop') {
-                layerBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace);
-                layerFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace);
+                layerBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace, poopHat.id, false);
+                layerFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace, poopHat.id, poopColor.rainbow);
             } else {
                 layerBg.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
                 layerFill.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
