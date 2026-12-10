@@ -366,6 +366,21 @@
             transform: scale(0.97);
         }
 
+        .flush-motivation {
+            margin-top: -12px;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.35;
+            animation: fadeIn 0.25s ease;
+        }
+
         /* Списки записей и сбросов */
         .history-header {
             display: flex;
@@ -858,6 +873,7 @@
         <button class="btn-flush" id="flushBtn" onclick="openFlushModal()" disabled>
             🚽 Я посрал
         </button>
+        <div class="flush-motivation hidden" id="flushMotivation"></div>
 
         <div class="history-header">
             <span id="historyLabel">Съедено с последнего раза</span>
@@ -1493,6 +1509,41 @@
             if (e.target === flushModal) closeFlushModal();
         }
 
+        const FLUSH_PHRASES = {
+            poop: [
+                'Так держать! С освобождением, минус балласт 💩',
+                'Чистейший сброс! Кишечник передаёт спасибо и уважение 🫡',
+                'Ну всё, полегчало на пару кило, можно жить дальше 🚀',
+                'Ебать ты выдал базу, с облегчением, легенда 🏆',
+                'Сброс прошёл штатно, люк задраен, полёт нормальный 🚽',
+                'Красава! Организм перезагружен, дышится свободнее 🔥',
+                'Нихуя себе производительность, так держать, чемпион 💪',
+                'Минус груз — плюс к скорости передвижения по квартире ⚡'
+            ],
+            pee: [
+                'Так держать! С освобождением, клапаны продуты 💧',
+                'Мощный слив! Мочевой пузырь официально в отпуске 🏖️',
+                'Ебать облегчение, аж в глазах просветлело ✨',
+                'Красава, сбросил давление — теперь можно пить дальше 🚰',
+                'С облегчением! Гидравлика в полном порядке 🛠️',
+                'Нихуя себе напор, так держать, водохлёб 🌊',
+                'Бак пуст, походка снова лёгкая и уверенная 🚀'
+            ]
+        };
+
+        let lastMotivationText = '';
+
+        function showFlushMotivation(tab) {
+            const list = FLUSH_PHRASES[tab] || FLUSH_PHRASES.poop;
+            const phrase = list[Math.floor(Math.random() * list.length)];
+            lastMotivationText = phrase;
+            const el = document.getElementById('flushMotivation');
+            if (el) {
+                el.textContent = phrase;
+                el.classList.remove('hidden');
+            }
+        }
+
         function confirmFlushWithRating(icon, label) {
             const tab = lastTrackerTab;
             const cfg = MODES[tab];
@@ -1526,6 +1577,7 @@
                 saveState(tab);
                 emojiContainer.classList.remove('flush');
                 render();
+                showFlushMotivation(tab);
             }, 600);
         }
 
