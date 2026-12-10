@@ -11,12 +11,28 @@
             --secondary-bg: var(--tg-theme-secondary-bg-color, #f3f4f6);
             --text-color: var(--tg-theme-text-color, #111827);
             --hint-color: var(--tg-theme-hint-color, #6b7280);
+            --border-color: rgba(128, 128, 128, 0.18);
             --danger-color: #ef4444;
 
-            /* Цвета активной вкладки (меняются через JS) */
             --theme-primary: #7c4a1e;
             --theme-gradient: linear-gradient(135deg, #8b5a2b, #5c3a18);
             --theme-shadow: rgba(124, 74, 30, 0.3);
+        }
+
+        body[data-theme="light"] {
+            --bg-color: #ffffff;
+            --secondary-bg: #f3f4f6;
+            --text-color: #111827;
+            --hint-color: #6b7280;
+            --border-color: rgba(17, 24, 39, 0.12);
+        }
+
+        body[data-theme="dark"] {
+            --bg-color: #12151a;
+            --secondary-bg: #1e232c;
+            --text-color: #f3f6fa;
+            --hint-color: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.12);
         }
 
         body.pee-mode {
@@ -36,11 +52,11 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            padding: 16px;
-            padding-bottom: 40px;
+            padding: 14px;
+            padding-bottom: 48px;
             max-width: 480px;
             margin: 0 auto;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.25s, color 0.25s;
         }
 
         /* Переключатель вкладок */
@@ -49,7 +65,7 @@
             background-color: var(--secondary-bg);
             padding: 4px;
             border-radius: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             gap: 4px;
         }
 
@@ -58,33 +74,34 @@
             border: none;
             background: transparent;
             color: var(--hint-color);
-            padding: 10px 8px;
+            padding: 9px 4px;
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
         }
 
         .tab-btn.active {
             background-color: var(--bg-color);
             color: var(--text-color);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            gap: 8px;
         }
 
         h1 {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
         }
 
@@ -92,54 +109,63 @@
             background-color: var(--secondary-bg);
             padding: 6px 12px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: var(--hint-color);
+            white-space: nowrap;
         }
 
-        /* Блок визуализации эмодзи */
+        /* Блок визуализации */
         .visualizer-card {
             background-color: var(--secondary-bg);
             border-radius: 24px;
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             position: relative;
             overflow: hidden;
         }
 
         .emoji-container {
             position: relative;
-            width: 150px;
-            height: 150px;
+            width: 144px;
+            height: 144px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 128px;
-            line-height: 1;
             user-select: none;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .emoji-bg {
+        .layer-bg,
+        .layer-fill {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .layer-bg {
             filter: grayscale(100%) opacity(0.18);
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .emoji-fill {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .layer-fill {
             clip-path: inset(100% 0 0 0);
             transition: clip-path 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .emoji-glyph {
+            font-size: 122px;
+            line-height: 1;
+        }
+
+        .poop-svg {
+            width: 124px;
+            height: 124px;
+            display: block;
         }
 
         .emoji-container.shake {
@@ -163,12 +189,13 @@
 
         .progress-info {
             text-align: center;
+            margin-bottom: 12px;
         }
 
         .progress-numbers {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .progress-status {
@@ -181,13 +208,50 @@
             font-weight: 600;
         }
 
+        /* Социальные кнопки */
+        .social-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-social {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 9px 12px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s;
+        }
+
+        .btn-social:active {
+            transform: scale(0.97);
+        }
+
+        .share-toast {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--theme-primary);
+            font-weight: 600;
+            min-height: 16px;
+            text-align: center;
+        }
+
         /* Быстрое добавление */
         .quick-add {
             display: flex;
             gap: 8px;
             overflow-x: auto;
             padding-bottom: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             scrollbar-width: none;
         }
 
@@ -197,7 +261,7 @@
 
         .chip {
             background-color: var(--secondary-bg);
-            border: 1px solid rgba(128, 128, 128, 0.15);
+            border: 1px solid var(--border-color);
             color: var(--text-color);
             padding: 8px 12px;
             border-radius: 14px;
@@ -216,12 +280,12 @@
         .input-group {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         input {
             background-color: var(--secondary-bg);
-            border: 1px solid rgba(128, 128, 128, 0.2);
+            border: 1px solid var(--border-color);
             color: var(--text-color);
             padding: 12px 14px;
             border-radius: 14px;
@@ -262,11 +326,11 @@
             color: #ffffff;
             border: none;
             border-radius: 16px;
-            padding: 16px;
+            padding: 15px;
             font-size: 17px;
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             box-shadow: 0 4px 12px var(--theme-shadow);
             transition: transform 0.15s, opacity 0.2s, box-shadow 0.25s;
             display: flex;
@@ -285,13 +349,13 @@
             transform: scale(0.97);
         }
 
-        /* Список записей */
+        /* Списки записей и сбросов */
         .history-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--hint-color);
         }
@@ -301,11 +365,12 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            margin-bottom: 18px;
         }
 
         .list-item {
             background-color: var(--secondary-bg);
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-radius: 14px;
             display: flex;
             justify-content: space-between;
@@ -320,7 +385,7 @@
 
         .item-name {
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
         }
 
         .item-meta {
@@ -337,7 +402,7 @@
 
         .item-yield {
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--theme-primary);
         }
 
@@ -353,54 +418,358 @@
         .empty-state {
             text-align: center;
             color: var(--hint-color);
+            font-size: 13.5px;
+            padding: 18px 0;
+        }
+
+        /* Ачивки */
+        .ach-summary {
+            background-color: var(--secondary-bg);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+
+        .ach-summary-top {
+            display: flex;
+            justify-content: space-between;
             font-size: 14px;
-            padding: 24px 0;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .ach-bar-bg {
+            height: 8px;
+            border-radius: 999px;
+            background-color: var(--border-color);
+            overflow: hidden;
+        }
+
+        .ach-bar-fill {
+            height: 100%;
+            background: var(--theme-gradient);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .ach-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ach-card {
+            background-color: var(--secondary-bg);
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .ach-card.locked {
+            opacity: 0.52;
+        }
+
+        .ach-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .ach-title {
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .ach-desc {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-top: 2px;
+        }
+
+        .ach-tag {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 10px;
+            background-color: var(--bg-color);
+            color: var(--theme-primary);
+            white-space: nowrap;
+        }
+
+        /* Настройки */
+        .settings-section {
+            background-color: var(--secondary-bg);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .settings-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .settings-desc {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-bottom: 12px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-color);
+            border: 2px solid transparent;
+            color: var(--text-color);
+            border-radius: 14px;
+            padding: 10px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn.selected {
+            border-color: var(--theme-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .face-preview {
+            font-size: 20px;
+            line-height: 1.1;
+        }
+
+        /* Модальное окно шкалы/цвета при сбросе */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 460px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.2s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .modal-sub {
+            font-size: 12.5px;
+            color: var(--hint-color);
+            margin-bottom: 14px;
+        }
+
+        .rating-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .rating-btn {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 14px;
+            padding: 11px 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-btn:active {
+            transform: scale(0.97);
+        }
+
+        .modal-cancel {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--hint-color);
+            border-radius: 14px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
     <div class="tabs">
-        <button class="tab-btn active" id="tab-poop" onclick="switchTab('poop')">💩 Калькулятор кала</button>
-        <button class="tab-btn" id="tab-pee" onclick="switchTab('pee')">💧 Калькулятор мочи</button>
+        <button class="tab-btn active" id="tab-poop" onclick="switchTab('poop')">💩 Кал</button>
+        <button class="tab-btn" id="tab-pee" onclick="switchTab('pee')">💧 Моча</button>
+        <button class="tab-btn" id="tab-ach" onclick="switchTab('achievements')">🏆 Ачивки</button>
+        <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">⚙️ Настр.</button>
     </div>
 
-    <header>
-        <h1 id="pageTitle">💩 Калькулятор кала</h1>
-        <div class="stats-badge">Сбросов: <span id="flushCount">0</span></div>
-    </header>
+    <!-- ЭКРАН КАЛЬКУЛЯТОРОВ -->
+    <div id="trackerView">
+        <header>
+            <h1 id="pageTitle">💩 Калькулятор кала</h1>
+            <div class="stats-badge">Сбросов: <span id="flushCount">0</span></div>
+        </header>
 
-    <div class="visualizer-card">
-        <div class="emoji-container" id="emojiContainer">
-            <div class="emoji-bg" id="emojiBg">💩</div>
-            <div class="emoji-fill" id="emojiFill">💩</div>
-        </div>
-        <div class="progress-info">
-            <div class="progress-numbers">
-                <span id="currentOutput">0</span> / <span id="normValue">150</span> <span id="unitLabel">г</span>
+        <div class="visualizer-card">
+            <div class="emoji-container" id="emojiContainer">
+                <div class="layer-bg" id="layerBg"></div>
+                <div class="layer-fill" id="layerFill"></div>
             </div>
-            <div class="progress-status" id="statusText">Пока пусто. Пора перекусить!</div>
+            <div class="progress-info">
+                <div class="progress-numbers">
+                    <span id="currentOutput">0</span> / <span id="normValue">150</span> <span id="unitLabel">г</span>
+                </div>
+                <div class="progress-status" id="statusText">Пока пусто. Пора перекусить!</div>
+            </div>
+
+            <div class="social-row">
+                <button class="btn-social" onclick="shareToTelegram()">📤 Поделиться</button>
+                <button class="btn-social" onclick="downloadMemeCard()">🖼️ Карточка</button>
+            </div>
+            <div class="share-toast" id="shareToast"></div>
+        </div>
+
+        <div class="quick-add" id="quickAddContainer"></div>
+
+        <form class="input-group" onsubmit="handleAdd(event)">
+            <input type="text" id="itemName" placeholder="Что съели?" required>
+            <input type="number" id="itemAmount" placeholder="Граммы" min="1" max="5000" required>
+            <button type="submit" class="btn-add">+</button>
+        </form>
+
+        <button class="btn-flush" id="flushBtn" onclick="openFlushModal()" disabled>
+            🚽 Я посрал
+        </button>
+
+        <div class="history-header">
+            <span id="historyLabel">Съедено с последнего раза</span>
+            <span id="totalInputWeight">0 г еды</span>
+        </div>
+        <ul class="item-list" id="itemList"></ul>
+
+        <div class="history-header">
+            <span>Последние сбросы и оценки</span>
+        </div>
+        <ul class="item-list" id="logList"></ul>
+    </div>
+
+    <!-- ЭКРАН АЧИВОК -->
+    <div id="achievementsView" class="hidden">
+        <header>
+            <h1>🏆 Достижения</h1>
+            <div class="stats-badge" id="achCounterBadge">0 / 7</div>
+        </header>
+
+        <div class="ach-summary">
+            <div class="ach-summary-top">
+                <span>Прогресс коллекции</span>
+                <span id="achPercentText">0%</span>
+            </div>
+            <div class="ach-bar-bg">
+                <div class="ach-bar-fill" id="achBarFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="ach-list" id="achList"></div>
+    </div>
+
+    <!-- ЭКРАН НАСТРОЕК -->
+    <div id="settingsView" class="hidden">
+        <header>
+            <h1>⚙️ Настройки</h1>
+        </header>
+
+        <div class="settings-section">
+            <div class="settings-title">Тема оформления</div>
+            <div class="settings-desc">Выберите тему приложения или оставьте автоподбор по Telegram</div>
+            <div class="option-grid" id="themeOptions"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-title">Цвет какашки</div>
+            <div class="settings-desc">Изменяет оттенок заполнения в калькуляторе кала</div>
+            <div class="option-grid" id="poopColorOptions"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-title">Лицо какашки</div>
+            <div class="settings-desc">Выберите выражение лица или скройте его</div>
+            <div class="option-grid" id="poopFaceOptions"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-title">Символ вместо капли мочи</div>
+            <div class="settings-desc">Капля, стакан или унитаз — заполняются снизу вверх</div>
+            <div class="option-grid" id="peeSymbolOptions"></div>
         </div>
     </div>
 
-    <div class="quick-add" id="quickAddContainer"></div>
-
-    <form class="input-group" onsubmit="handleAdd(event)">
-        <input type="text" id="itemName" placeholder="Что съели?" required>
-        <input type="number" id="itemAmount" placeholder="Граммы" min="1" max="5000" required>
-        <button type="submit" class="btn-add">+</button>
-    </form>
-
-    <button class="btn-flush" id="flushBtn" onclick="flushCurrent()" disabled>
-        🚽 Я посрал
-    </button>
-
-    <div class="history-header">
-        <span id="historyLabel">Съедено с последнего раза</span>
-        <span id="totalInputWeight">0 г еды</span>
+    <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА ШКАЛЫ / ЦВЕТА ПРИ СБРОСЕ -->
+    <div class="modal-backdrop hidden" id="flushModal" onclick="handleBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-title" id="modalTitle">Оцените результат</div>
+            <div class="modal-sub" id="modalSub">Выберите пункт перед сбросом и записью в журнал</div>
+            <div class="rating-grid" id="ratingGrid"></div>
+            <button class="modal-cancel" onclick="closeFlushModal()">Отмена</button>
+        </div>
     </div>
 
-    <ul class="item-list" id="itemList"></ul>
+    <canvas id="cardCanvas" width="800" height="460" class="hidden"></canvas>
 
     <script>
         const tg = window.Telegram?.WebApp;
@@ -409,13 +778,84 @@
             tg.expand();
         }
 
-        // Конфигурация режимов:
-        // Кал: среднесуточная норма ~150 г (выход ~20% от веса еды)
-        // Моча: среднесуточный объем ~1500 мл (выход ~75% от выпитой жидкости)
+        const POOP_COLORS = [
+            { id: 'classic', label: 'Классика', hex: '#7c4a1e', dark: '#543011' },
+            { id: 'choco', label: 'Шоколад', hex: '#4a2511', dark: '#2d1508' },
+            { id: 'caramel', label: 'Карамель', hex: '#b46928', dark: '#7c4516' },
+            { id: 'olive', label: 'Оливка', hex: '#6b7028', dark: '#454818' },
+            { id: 'gold', label: 'Золото', hex: '#d99b16', dark: '#996b09' },
+            { id: 'plum', label: 'Слива', hex: '#6d3b6e', dark: '#462247' }
+        ];
+
+        const POOP_FACES = [
+            { id: 'classic', label: 'Обычное', preview: '•‿•' },
+            { id: 'happy', label: 'Радость', preview: '^‿^' },
+            { id: 'sleepy', label: 'Сонное', preview: '-‿-' },
+            { id: 'angry', label: 'Злое', preview: '>:( ' },
+            { id: 'shock', label: 'В шоке', preview: 'O_O' },
+            { id: 'none', label: 'Без лица', preview: '∅' }
+        ];
+
+        const PEE_SYMBOLS = [
+            { id: 'drop', label: 'Капля', glyph: '💧' },
+            { id: 'glass', label: 'Стакан', glyph: '🥛' },
+            { id: 'toilet', label: 'Туалет', glyph: '🚽' }
+        ];
+
+        const THEMES = [
+            { id: 'auto', label: 'Авто', icon: '📱' },
+            { id: 'light', label: 'Светлая', icon: '☀️' },
+            { id: 'dark', label: 'Тёмная', icon: '🌙' }
+        ];
+
+        const ACHIEVEMENTS = [
+            {
+                id: 'first_flush',
+                icon: '🥉',
+                title: 'Первопроходец',
+                desc: 'Сделайте свой первый сброс в любом калькуляторе'
+            },
+            {
+                id: 'sniper',
+                icon: '🎯',
+                title: 'Снайпер нормы',
+                desc: 'Сделайте сброс при заполнении от 95% до 105%'
+            },
+            {
+                id: 'overfill',
+                icon: '💣',
+                title: 'Критическая масса',
+                desc: 'Доведите выход до 150% от нормы или выше'
+            },
+            {
+                id: 'hydra',
+                icon: '🌊',
+                title: 'Водохлёб',
+                desc: 'Накопите 1500+ мл жидкости за один цикл'
+            },
+            {
+                id: 'feast',
+                icon: '🍖',
+                title: 'Плотный зажор',
+                desc: 'Накопите 1000+ г еды за один цикл'
+            },
+            {
+                id: 'inspector',
+                icon: '🔬',
+                title: 'Контроль качества',
+                desc: 'Сделайте 5 оценок шкалы/цвета при сбросах'
+            },
+            {
+                id: 'veteran',
+                icon: '👑',
+                title: 'Завсегдатай',
+                desc: 'Сделайте суммарно 10 сбросов'
+            }
+        ];
+
         const MODES = {
             poop: {
                 title: '💩 Калькулятор кала',
-                emoji: '💩',
                 norm: 150,
                 conversion: 0.20,
                 unit: 'г',
@@ -425,12 +865,21 @@
                 amountPlaceholder: 'Граммы',
                 flushBtnText: '🚽 Я посрал',
                 historyLabel: 'Съедено с последнего раза',
+                modalTitle: 'Шкала стула при сбросе',
+                modalSub: 'Выберите консистенцию перед очисткой списка',
+                ratings: [
+                    { icon: '🪨', label: 'Туго (1–2)' },
+                    { icon: '🍌', label: 'Идеально (3–4)' },
+                    { icon: '🍦', label: 'Мягко (5)' },
+                    { icon: '🌊', label: 'Жидко (6–7)' }
+                ],
                 statusEmpty: 'Пока пусто. Пора перекусить!',
                 statusLow: (p) => `Заполнено на ${p}% — процесс идет`,
                 statusHigh: (p) => `Заполнено на ${p}% — скоро на выход`,
                 statusFull: 'Критическая масса! Пора в туалет 🚨',
                 storageKey: 'poop_entries',
                 flushKey: 'poop_flushes',
+                logKey: 'poop_flush_logs',
                 presets: [
                     { label: '☕ Кофе + бутер (200г)', name: '☕ Кофе с бутербродом', amount: 200 },
                     { label: '🍲 Обед (450г)', name: '🍲 Плотный обед', amount: 450 },
@@ -441,7 +890,6 @@
             },
             pee: {
                 title: '💧 Калькулятор мочи',
-                emoji: '💧',
                 norm: 1500,
                 conversion: 0.75,
                 unit: 'мл',
@@ -451,12 +899,21 @@
                 amountPlaceholder: 'Миллилитры',
                 flushBtnText: '🚽 Я поссал',
                 historyLabel: 'Выпито с последнего раза',
+                modalTitle: 'Оттенок при сбросе',
+                modalSub: 'Выберите цвет перед очисткой списка',
+                ratings: [
+                    { icon: '🤍', label: 'Прозрачный' },
+                    { icon: '💛', label: 'Светло-жёлтый' },
+                    { icon: '🟡', label: 'Насыщенный' },
+                    { icon: '🟠', label: 'Тёмный' }
+                ],
                 statusEmpty: 'Пузырь пуст. Пора попить водички!',
                 statusLow: (p) => `Заполнено на ${p}% — всё спокойно`,
                 statusHigh: (p) => `Заполнено на ${p}% — уже поджимает`,
                 statusFull: 'Пузырь переполнен! Срочно в туалет 🚨',
                 storageKey: 'pee_entries',
                 flushKey: 'pee_flushes',
+                logKey: 'pee_flush_logs',
                 presets: [
                     { label: '🥛 Стакан воды (250мл)', name: '🥛 Стакан воды', amount: 250 },
                     { label: '☕ Кофе / Чай (300мл)', name: '☕ Кофе / Чай', amount: 300 },
@@ -467,33 +924,55 @@
             }
         };
 
-        let currentTab = localStorage.getItem('active_bio_tab') || 'poop';
+        let activeTab = localStorage.getItem('active_bio_tab') || 'poop';
+        if (!['poop', 'pee', 'achievements', 'settings'].includes(activeTab)) activeTab = 'poop';
+
+        let lastTrackerTab = localStorage.getItem('last_tracker_tab') || 'poop';
+        if (!['poop', 'pee'].includes(lastTrackerTab)) lastTrackerTab = 'poop';
+
+        let prefs = {
+            theme: localStorage.getItem('bio_theme') || 'auto',
+            poopColor: localStorage.getItem('bio_poop_color') || 'classic',
+            poopFace: localStorage.getItem('bio_poop_face') || 'classic',
+            peeSymbol: localStorage.getItem('bio_pee_symbol') || 'drop'
+        };
+
+        let unlockedAch = JSON.parse(localStorage.getItem('bio_unlocked_ach') || '[]');
+        let ratedCount = parseInt(localStorage.getItem('bio_rated_count') || '0', 10);
 
         let state = {
             poop: {
                 entries: JSON.parse(localStorage.getItem(MODES.poop.storageKey) || '[]'),
-                flushes: parseInt(localStorage.getItem(MODES.poop.flushKey) || '0', 10)
+                flushes: parseInt(localStorage.getItem(MODES.poop.flushKey) || '0', 10),
+                logs: JSON.parse(localStorage.getItem(MODES.poop.logKey) || '[]')
             },
             pee: {
                 entries: JSON.parse(localStorage.getItem(MODES.pee.storageKey) || '[]'),
-                flushes: parseInt(localStorage.getItem(MODES.pee.flushKey) || '0', 10)
+                flushes: parseInt(localStorage.getItem(MODES.pee.flushKey) || '0', 10),
+                logs: JSON.parse(localStorage.getItem(MODES.pee.logKey) || '[]')
             }
         };
 
-        const emojiFill = document.getElementById('emojiFill');
-        const emojiBg = document.getElementById('emojiBg');
+        const trackerView = document.getElementById('trackerView');
+        const achievementsView = document.getElementById('achievementsView');
+        const settingsView = document.getElementById('settingsView');
+        const layerBg = document.getElementById('layerBg');
+        const layerFill = document.getElementById('layerFill');
         const emojiContainer = document.getElementById('emojiContainer');
         const currentOutputEl = document.getElementById('currentOutput');
         const normValueEl = document.getElementById('normValue');
         const unitLabelEl = document.getElementById('unitLabel');
         const statusTextEl = document.getElementById('statusText');
         const itemListEl = document.getElementById('itemList');
+        const logListEl = document.getElementById('logList');
         const totalInputWeightEl = document.getElementById('totalInputWeight');
         const flushCountEl = document.getElementById('flushCount');
         const flushBtn = document.getElementById('flushBtn');
         const quickAddContainer = document.getElementById('quickAddContainer');
         const itemNameInput = document.getElementById('itemName');
         const itemAmountInput = document.getElementById('itemAmount');
+        const shareToastEl = document.getElementById('shareToast');
+        const flushModal = document.getElementById('flushModal');
 
         function haptic(type = 'light') {
             if (tg?.HapticFeedback) {
@@ -507,33 +986,160 @@
             }
         }
 
+        function showToast(text) {
+            shareToastEl.textContent = text;
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => {
+                shareToastEl.textContent = '';
+            }, 2600);
+        }
+
         function saveState(tab) {
             const cfg = MODES[tab];
             localStorage.setItem(cfg.storageKey, JSON.stringify(state[tab].entries));
             localStorage.setItem(cfg.flushKey, state[tab].flushes.toString());
+            localStorage.setItem(cfg.logKey, JSON.stringify(state[tab].logs));
+            localStorage.setItem('bio_unlocked_ach', JSON.stringify(unlockedAch));
+            localStorage.setItem('bio_rated_count', ratedCount.toString());
+        }
+
+        function savePrefs() {
+            localStorage.setItem('bio_theme', prefs.theme);
+            localStorage.setItem('bio_poop_color', prefs.poopColor);
+            localStorage.setItem('bio_poop_face', prefs.poopFace);
+            localStorage.setItem('bio_pee_symbol', prefs.peeSymbol);
+        }
+
+        function applyTheme() {
+            if (prefs.theme === 'auto') {
+                document.body.removeAttribute('data-theme');
+            } else {
+                document.body.setAttribute('data-theme', prefs.theme);
+            }
+        }
+
+        function getPoopColorObj() {
+            return POOP_COLORS.find(c => c.id === prefs.poopColor) || POOP_COLORS[0];
+        }
+
+        function getPeeSymbolObj() {
+            return PEE_SYMBOLS.find(s => s.id === prefs.peeSymbol) || PEE_SYMBOLS[0];
+        }
+
+        function grantAch(id) {
+            if (!unlockedAch.includes(id)) {
+                unlockedAch.push(id);
+                const found = ACHIEVEMENTS.find(a => a.id === id);
+                if (found) {
+                    showToast(`🏆 Ачивка: ${found.title}!`);
+                }
+            }
+        }
+
+        function evaluateLiveAchievements(tab) {
+            const totalInput = state[tab].entries.reduce((s, i) => s + i.amount, 0);
+            const totalOutput = state[tab].entries.reduce((s, i) => s + i.output, 0);
+            const rawPercent = (totalOutput / MODES[tab].norm) * 100;
+
+            if (rawPercent >= 150) grantAch('overfill');
+            if (tab === 'pee' && totalInput >= 1500) grantAch('hydra');
+            if (tab === 'poop' && totalInput >= 1000) grantAch('feast');
+        }
+
+        function evaluateFlushAchievements(tab, outputAtFlush) {
+            const totalFlushes = state.poop.flushes + state.pee.flushes;
+            const exactPercent = (outputAtFlush / MODES[tab].norm) * 100;
+
+            if (totalFlushes >= 1) grantAch('first_flush');
+            if (exactPercent >= 95 && exactPercent <= 105) grantAch('sniper');
+            if (ratedCount >= 5) grantAch('inspector');
+            if (totalFlushes >= 10) grantAch('veteran');
+        }
+
+        function buildPoopSvg(colorHex, darkHex, faceId) {
+            let faceSvg = '';
+            if (faceId === 'classic') {
+                faceSvg = `
+                    <circle cx="43" cy="64" r="4.5" fill="#1f130a"/>
+                    <circle cx="65" cy="64" r="4.5" fill="#1f130a"/>
+                    <path d="M 46 74 Q 54 81 62 74" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                `;
+            } else if (faceId === 'happy') {
+                faceSvg = `
+                    <path d="M 39 65 Q 43 59 47 65" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <path d="M 61 65 Q 65 59 69 65" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <path d="M 45 73 Q 54 83 63 73 Z" fill="#1f130a"/>
+                `;
+            } else if (faceId === 'sleepy') {
+                faceSvg = `
+                    <line x1="39" y1="64" x2="47" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="61" y1="64" x2="69" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <ellipse cx="54" cy="75" rx="4" ry="3" fill="#1f130a"/>
+                `;
+            } else if (faceId === 'angry') {
+                faceSvg = `
+                    <line x1="38" y1="60" x2="48" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="70" y1="60" x2="60" y2="64" stroke="#1f130a" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="43" cy="66" r="3.8" fill="#1f130a"/>
+                    <circle cx="65" cy="66" r="3.8" fill="#1f130a"/>
+                    <path d="M 46 78 Q 54 71 62 78" stroke="#1f130a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                `;
+            } else if (faceId === 'shock') {
+                faceSvg = `
+                    <circle cx="43" cy="64" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
+                    <circle cx="43" cy="64" r="2.2" fill="#1f130a"/>
+                    <circle cx="65" cy="64" r="6" fill="#ffffff" stroke="#1f130a" stroke-width="2.5"/>
+                    <circle cx="65" cy="64" r="2.2" fill="#1f130a"/>
+                    <ellipse cx="54" cy="76" rx="5" ry="6.5" fill="#1f130a"/>
+                `;
+            }
+
+            return `
+                <svg class="poop-svg" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 54 14 C 61 14, 65 21, 61 28 C 73 29, 80 37, 77 46 C 87 49, 92 59, 88 70 C 85 79, 76 84, 62 84 L 46 84 C 30 84, 20 78, 18 68 C 16 58, 22 49, 32 46 C 29 37, 36 29, 47 28 C 44 21, 48 14, 54 14 Z"
+                          fill="${colorHex}" stroke="${darkHex}" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M 27 68 C 29 75, 37 78, 48 78 L 63 78 C 72 78, 79 74, 81 68"
+                          fill="none" stroke="${darkHex}" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+                    ${faceSvg}
+                </svg>
+            `;
         }
 
         function switchTab(tab) {
-            if (currentTab === tab) return;
-            currentTab = tab;
+            if (activeTab === tab) return;
+            activeTab = tab;
+            if (tab === 'poop' || tab === 'pee') {
+                lastTrackerTab = tab;
+                localStorage.setItem('last_tracker_tab', tab);
+            }
             localStorage.setItem('active_bio_tab', tab);
             haptic('selection');
             render();
         }
 
+        function setPref(key, value) {
+            prefs[key] = value;
+            savePrefs();
+            if (key === 'theme') applyTheme();
+            haptic('selection');
+            render();
+        }
+
         function addEntry(name, amount) {
-            const cfg = MODES[currentTab];
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
             const output = Math.max(1, Math.round(amount * cfg.conversion));
 
-            state[currentTab].entries.unshift({
+            state[tab].entries.unshift({
                 id: Date.now(),
                 name: name.trim(),
                 amount: Number(amount),
                 output
             });
 
+            evaluateLiveAchievements(tab);
             haptic('medium');
-            saveState(currentTab);
+            saveState(tab);
             render();
         }
 
@@ -551,27 +1157,154 @@
         }
 
         function deleteEntry(id) {
-            state[currentTab].entries = state[currentTab].entries.filter(item => item.id !== id);
+            const tab = lastTrackerTab;
+            state[tab].entries = state[tab].entries.filter(item => item.id !== id);
             haptic('light');
-            saveState(currentTab);
+            saveState(tab);
             render();
         }
 
-        function flushCurrent() {
-            const tab = currentTab;
+        function openFlushModal() {
+            const tab = lastTrackerTab;
             if (state[tab].entries.length === 0) return;
+            const cfg = MODES[tab];
 
+            document.getElementById('modalTitle').textContent = cfg.modalTitle;
+            document.getElementById('modalSub').textContent = cfg.modalSub;
+            document.getElementById('ratingGrid').innerHTML = cfg.ratings.map(r => `
+                <button class="rating-btn" onclick="confirmFlushWithRating('${escapeHtml(r.icon)}', '${escapeHtml(r.label)}')">
+                    <span style="font-size:20px">${r.icon}</span>
+                    <span>${r.label}</span>
+                </button>
+            `).join('');
+
+            haptic('light');
+            flushModal.classList.remove('hidden');
+        }
+
+        function closeFlushModal() {
+            flushModal.classList.add('hidden');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === flushModal) closeFlushModal();
+        }
+
+        function confirmFlushWithRating(icon, label) {
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
+            const data = state[tab];
+            const outputAtFlush = data.entries.reduce((sum, i) => sum + i.output, 0);
+
+            closeFlushModal();
             haptic('success');
             emojiContainer.classList.remove('shake');
             emojiContainer.classList.add('flush');
 
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+            ratedCount += 1;
+            data.logs.unshift({
+                id: Date.now(),
+                output: outputAtFlush,
+                unit: cfg.unit,
+                icon,
+                label,
+                time: timeStr
+            });
+            data.logs = data.logs.slice(0, 10);
+
             setTimeout(() => {
-                state[tab].entries = [];
-                state[tab].flushes += 1;
+                data.entries = [];
+                data.flushes += 1;
+                evaluateFlushAchievements(tab, outputAtFlush);
                 saveState(tab);
                 emojiContainer.classList.remove('flush');
                 render();
             }, 600);
+        }
+
+        function getShareText() {
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
+            const data = state[tab];
+            const totalOutput = data.entries.reduce((s, i) => s + i.output, 0);
+            const rawPercent = Math.round((totalOutput / cfg.norm) * 100);
+            const symbol = tab === 'poop' ? '💩' : getPeeSymbolObj().glyph;
+            const modeLabel = tab === 'poop' ? 'Калькулятор кала' : 'Калькулятор мочи';
+
+            return `${symbol} ${modeLabel}: ${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%). Сбросов: ${data.flushes}.`;
+        }
+
+        function shareToTelegram() {
+            const text = encodeURIComponent(getShareText());
+            const url = `https://t.me/share/url?url=&text=${text}`;
+            haptic('selection');
+
+            if (tg?.openTelegramLink) {
+                tg.openTelegramLink(url);
+            } else {
+                window.open(url, '_blank');
+            }
+        }
+
+        function downloadMemeCard() {
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
+            const data = state[tab];
+            const totalOutput = data.entries.reduce((s, i) => s + i.output, 0);
+            const rawPercent = Math.round((totalOutput / cfg.norm) * 100);
+            const colorObj = getPoopColorObj();
+            const symbol = tab === 'poop' ? '💩' : getPeeSymbolObj().glyph;
+
+            const canvas = document.getElementById('cardCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 800, 460);
+            if (tab === 'poop') {
+                grad.addColorStop(0, '#2b180a');
+                grad.addColorStop(1, colorObj.hex);
+            } else {
+                grad.addColorStop(0, '#1e293b');
+                grad.addColorStop(1, '#b45309');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 800, 460);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.beginPath();
+            ctx.roundRect(36, 36, 728, 388, 28);
+            ctx.fill();
+
+            ctx.font = '112px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(symbol, 155, 230);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.font = 'bold 38px sans-serif';
+            ctx.fillText(tab === 'poop' ? 'КАЛЬКУЛЯТОР КАЛА' : 'КАЛЬКУЛЯТОР МОЧИ', 265, 125);
+
+            ctx.font = 'bold 54px sans-serif';
+            ctx.fillText(`${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%)`, 265, 215);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.font = '26px sans-serif';
+            ctx.fillText(`Сбросов: ${data.flushes}  •  Ачивок: ${unlockedAch.length}/${ACHIEVEMENTS.length}`, 265, 295);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('Telegram Mini App • Био-Калькулятор', 265, 355);
+
+            const link = document.createElement('a');
+            link.download = `bio-${tab}-${rawPercent}pct.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            haptic('success');
+            showToast('Карточка сохранена!');
         }
 
         function escapeHtml(str) {
@@ -580,19 +1313,106 @@
             return div.innerHTML;
         }
 
+        function renderAchievements() {
+            const count = unlockedAch.length;
+            const total = ACHIEVEMENTS.length;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('achCounterBadge').textContent = `${count} / ${total}`;
+            document.getElementById('achPercentText').textContent = `${pct}%`;
+            document.getElementById('achBarFill').style.width = `${pct}%`;
+
+            document.getElementById('achList').innerHTML = ACHIEVEMENTS.map(a => {
+                const isUnlocked = unlockedAch.includes(a.id);
+                return `
+                    <div class="ach-card ${isUnlocked ? '' : 'locked'}">
+                        <div class="ach-icon">${a.icon}</div>
+                        <div>
+                            <div class="ach-title">${escapeHtml(a.title)}</div>
+                            <div class="ach-desc">${escapeHtml(a.desc)}</div>
+                        </div>
+                        <div class="ach-tag">${isUnlocked ? 'Открыто' : 'Закрыто'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSettings() {
+            document.getElementById('themeOptions').innerHTML = THEMES.map(t => `
+                <button class="option-btn ${prefs.theme === t.id ? 'selected' : ''}" onclick="setPref('theme', '${t.id}')">
+                    <span class="face-preview">${t.icon}</span>
+                    <span>${t.label}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('poopColorOptions').innerHTML = POOP_COLORS.map(c => `
+                <button class="option-btn ${prefs.poopColor === c.id ? 'selected' : ''}" onclick="setPref('poopColor', '${c.id}')">
+                    <span class="color-dot" style="background:${c.hex}"></span>
+                    <span>${c.label}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('poopFaceOptions').innerHTML = POOP_FACES.map(f => `
+                <button class="option-btn ${prefs.poopFace === f.id ? 'selected' : ''}" onclick="setPref('poopFace', '${f.id}')">
+                    <span class="face-preview">${f.preview}</span>
+                    <span>${f.label}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('peeSymbolOptions').innerHTML = PEE_SYMBOLS.map(s => `
+                <button class="option-btn ${prefs.peeSymbol === s.id ? 'selected' : ''}" onclick="setPref('peeSymbol', '${s.id}')">
+                    <span class="face-preview">${s.glyph}</span>
+                    <span>${s.label}</span>
+                </button>
+            `).join('');
+        }
+
         function render() {
-            const cfg = MODES[currentTab];
-            const data = state[currentTab];
+            applyTheme();
 
-            // Переключение темы и активной вкладки
-            document.body.className = currentTab === 'pee' ? 'pee-mode' : '';
-            document.getElementById('tab-poop').classList.toggle('active', currentTab === 'poop');
-            document.getElementById('tab-pee').classList.toggle('active', currentTab === 'pee');
+            const isAch = activeTab === 'achievements';
+            const isSettings = activeTab === 'settings';
+            const isTracker = !isAch && !isSettings;
 
-            // Заголовки, эмодзи, кнопки
-            document.getElementById('pageTitle').textContent = cfg.title;
-            emojiBg.textContent = cfg.emoji;
-            emojiFill.textContent = cfg.emoji;
+            document.getElementById('tab-poop').classList.toggle('active', activeTab === 'poop');
+            document.getElementById('tab-pee').classList.toggle('active', activeTab === 'pee');
+            document.getElementById('tab-ach').classList.toggle('active', isAch);
+            document.getElementById('tab-settings').classList.toggle('active', isSettings);
+
+            trackerView.classList.toggle('hidden', !isTracker);
+            achievementsView.classList.toggle('hidden', !isAch);
+            settingsView.classList.toggle('hidden', !isSettings);
+
+            const modeKey = lastTrackerTab;
+            const cfg = MODES[modeKey];
+            const data = state[modeKey];
+            const poopColor = getPoopColorObj();
+            const peeSymbol = getPeeSymbolObj();
+            const activeSymbolGlyph = modeKey === 'poop' ? '💩' : peeSymbol.glyph;
+
+            document.body.classList.toggle('pee-mode', modeKey === 'pee');
+
+            if (isAch) {
+                renderAchievements();
+                return;
+            }
+            if (isSettings) {
+                renderSettings();
+                return;
+            }
+
+            document.getElementById('pageTitle').textContent = modeKey === 'poop'
+                ? `${activeSymbolGlyph} Калькулятор кала`
+                : `${activeSymbolGlyph} Калькулятор мочи`;
+
+            if (modeKey === 'poop') {
+                layerBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace);
+                layerFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace);
+            } else {
+                layerBg.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
+                layerFill.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
+            }
+
             normValueEl.textContent = cfg.norm;
             unitLabelEl.textContent = cfg.unit;
             itemNameInput.placeholder = cfg.namePlaceholder;
@@ -600,21 +1420,17 @@
             flushBtn.textContent = cfg.flushBtnText;
             document.getElementById('historyLabel').textContent = cfg.historyLabel;
 
-            // Быстрые кнопки
             quickAddContainer.innerHTML = cfg.presets.map(p => `
                 <button class="chip" onclick="addEntry('${escapeHtml(p.name)}', ${p.amount})">${p.label}</button>
             `).join('');
 
-            // Подсчеты
             const totalInput = data.entries.reduce((sum, item) => sum + item.amount, 0);
             const totalOutput = data.entries.reduce((sum, item) => sum + item.output, 0);
             const percent = Math.min(100, Math.round((totalOutput / cfg.norm) * 100));
 
-            // Заполнение эмодзи снизу вверх
             const insetTop = 100 - percent;
-            emojiFill.style.clipPath = `inset(${insetTop}% 0 0 0)`;
+            layerFill.style.clipPath = `inset(${insetTop}% 0 0 0)`;
 
-            // Тряска при 100%+
             if (totalOutput >= cfg.norm) {
                 emojiContainer.classList.add('shake');
             } else {
@@ -640,24 +1456,38 @@
                 statusTextEl.className = 'progress-status warning';
             }
 
-            // Список записей
             if (data.entries.length === 0) {
                 itemListEl.innerHTML = '<li class="empty-state">Записей пока нет</li>';
-                return;
+            } else {
+                itemListEl.innerHTML = data.entries.map(item => `
+                    <li class="list-item">
+                        <div>
+                            <div class="item-name">${escapeHtml(item.name)}</div>
+                            <div class="item-meta">${cfg.inputVerb}: ${item.amount} ${cfg.unit}</div>
+                        </div>
+                        <div class="item-right">
+                            <span class="item-yield">+${item.output} ${cfg.unit} ${activeSymbolGlyph}</span>
+                            <button class="btn-del" onclick="deleteEntry(${item.id})" title="Удалить">✕</button>
+                        </div>
+                    </li>
+                `).join('');
             }
 
-            itemListEl.innerHTML = data.entries.map(item => `
-                <li class="list-item">
-                    <div>
-                        <div class="item-name">${escapeHtml(item.name)}</div>
-                        <div class="item-meta">${cfg.inputVerb}: ${item.amount} ${cfg.unit}</div>
-                    </div>
-                    <div class="item-right">
-                        <span class="item-yield">+${item.output} ${cfg.unit} ${cfg.emoji}</span>
-                        <button class="btn-del" onclick="deleteEntry(${item.id})" title="Удалить">✕</button>
-                    </div>
-                </li>
-            `).join('');
+            if (data.logs.length === 0) {
+                logListEl.innerHTML = '<li class="empty-state">Сбросов с оценкой пока нет</li>';
+            } else {
+                logListEl.innerHTML = data.logs.map(log => `
+                    <li class="list-item">
+                        <div>
+                            <div class="item-name">${escapeHtml(log.icon)} ${escapeHtml(log.label)}</div>
+                            <div class="item-meta">Время: ${escapeHtml(log.time)}</div>
+                        </div>
+                        <div class="item-right">
+                            <span class="item-yield">${log.output} ${escapeHtml(log.unit)}</span>
+                        </div>
+                    </li>
+                `).join('');
+            }
         }
 
         render();
