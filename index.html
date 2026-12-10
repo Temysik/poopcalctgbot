@@ -127,13 +127,23 @@
         .visualizer-card {
             background-color: var(--secondary-bg);
             border-radius: 24px;
-            padding: 18px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             position: relative;
             overflow: hidden;
+        }
+
+        .visual-stage {
+            position: relative;
+            width: 170px;
+            height: 156px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
         }
 
         .emoji-container {
@@ -144,7 +154,6 @@
             align-items: center;
             justify-content: center;
             user-select: none;
-            margin-bottom: 10px;
         }
 
         .layer-bg,
@@ -170,11 +179,82 @@
             line-height: 1;
         }
 
-        .poop-svg {
-            width: 132px;
-            height: 132px;
+        .poop-svg, .flask-svg {
+            width: 136px;
+            height: 136px;
             display: block;
         }
+
+        /* Живая волна жидкости в SVG-колбе */
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .liquid-wave-group {
+            animation: waveMove 2.8s linear infinite;
+        }
+
+        /* Всплывающие пузырьки / частицы при добавлении */
+        .fx-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .fx-particle {
+            position: absolute;
+            bottom: 16px;
+            font-size: 18px;
+            animation: floatParticle 1.1s ease-out forwards;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(0) scale(0.7); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-115px) scale(1.25); opacity: 0; }
+        }
+
+        /* Реакции на переполнение (мушки, запах, капли пота) */
+        .ambient-fx {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .ambient-item {
+            position: absolute;
+            font-size: 20px;
+        }
+
+        @keyframes buzzFly1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(12px, -10px) rotate(12deg); }
+            66% { transform: translate(-8px, -16px) rotate(-10deg); }
+        }
+
+        @keyframes buzzFly2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            40% { transform: translate(-14px, 8px) rotate(-15deg); }
+            75% { transform: translate(9px, -9px) rotate(10deg); }
+        }
+
+        @keyframes stinkPulse {
+            0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.7; }
+            50% { transform: translateY(-7px) scale(1.12); opacity: 1; }
+        }
+
+        @keyframes sweatDrop {
+            0% { transform: translateY(0); opacity: 0.9; }
+            100% { transform: translateY(18px); opacity: 0; }
+        }
+
+        .fly-1 { top: 14px; left: 10px; animation: buzzFly1 2.2s ease-in-out infinite; }
+        .fly-2 { top: 24px; right: 10px; animation: buzzFly2 2.6s ease-in-out infinite; }
+        .stink-1 { top: 6px; left: 50%; margin-left: -10px; animation: stinkPulse 1.8s ease-in-out infinite; }
+        .sweat-1 { top: 28px; right: 12px; animation: sweatDrop 1.2s ease-in infinite; }
+        .sweat-2 { top: 44px; left: 12px; animation: sweatDrop 1.4s ease-in infinite 0.5s; }
 
         @keyframes rainbowHue {
             0% { filter: hue-rotate(0deg) saturate(1.4); }
@@ -206,23 +286,80 @@
 
         .progress-info {
             text-align: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .progress-row-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 3px;
         }
 
         .progress-numbers {
             font-size: 21px;
             font-weight: 800;
-            margin-bottom: 3px;
+        }
+
+        .btn-edit-norm {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--hint-color);
+            border-radius: 9px;
+            padding: 3px 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .progress-status {
             font-size: 13px;
             color: var(--hint-color);
+            margin-bottom: 6px;
         }
 
         .progress-status.warning {
             color: var(--danger-color);
             font-weight: 600;
+        }
+
+        /* Живые индикаторы (таймер + гидратация/ускорители) */
+        .bio-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .bio-pill {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            padding: 4px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--hint-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bio-pill.alert {
+            color: #d97706;
+            border-color: rgba(217, 119, 6, 0.35);
+        }
+
+        .bio-pill.good {
+            color: #16a34a;
+            border-color: rgba(22, 163, 74, 0.35);
+        }
+
+        .bio-pill.boost {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
         }
 
         /* Социальные кнопки */
@@ -293,20 +430,27 @@
             transform: scale(0.95);
         }
 
-        /* Форма ввода */
+        /* Форма ввода + селектор типа переработки */
+        .input-card {
+            background-color: var(--secondary-bg);
+            border-radius: 18px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
         .input-group {
             display: flex;
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
 
         input {
-            background-color: var(--secondary-bg);
+            background-color: var(--bg-color);
             border: 1px solid var(--border-color);
             color: var(--text-color);
-            padding: 12px 14px;
-            border-radius: 14px;
-            font-size: 15px;
+            padding: 11px 13px;
+            border-radius: 13px;
+            font-size: 14.5px;
             outline: none;
         }
 
@@ -317,15 +461,15 @@
 
         input[type="number"] {
             flex: 1;
-            min-width: 85px;
+            min-width: 82px;
         }
 
         .btn-add {
             background-color: var(--theme-primary);
             color: #ffffff;
             border: none;
-            border-radius: 14px;
-            padding: 0 18px;
+            border-radius: 13px;
+            padding: 0 17px;
             font-size: 20px;
             font-weight: 700;
             cursor: pointer;
@@ -336,7 +480,44 @@
             transform: scale(0.95);
         }
 
-        /* Кнопка сброса */
+        .factor-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .factor-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .factor-chip {
+            background-color: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            color: var(--hint-color);
+            border-radius: 10px;
+            padding: 5px 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .factor-chip.active {
+            border-color: var(--theme-primary);
+            color: var(--text-color);
+            background-color: rgba(128, 128, 128, 0.08);
+        }
+
+        /* Кнопки сброса (обычный + по факту) */
+        .flush-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
         .btn-flush {
             width: 100%;
             background: var(--theme-gradient);
@@ -344,10 +525,9 @@
             border: none;
             border-radius: 16px;
             padding: 15px;
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 20px;
             box-shadow: 0 4px 12px var(--theme-shadow);
             transition: transform 0.15s, opacity 0.2s, box-shadow 0.25s;
             display: flex;
@@ -366,8 +546,28 @@
             transform: scale(0.97);
         }
 
+        .btn-fact-flush {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 16px;
+            padding: 0 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.2;
+        }
+
+        .btn-fact-flush:active {
+            transform: scale(0.96);
+        }
+
         .flush-motivation {
-            margin-top: -12px;
+            margin-top: -10px;
             margin-bottom: 18px;
             padding: 12px 14px;
             border-radius: 14px;
@@ -734,7 +934,31 @@
             line-height: 1.1;
         }
 
-        /* Модальное окно шкалы/цвета при сбросе */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-btn {
+            background-color: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toggle-btn.on {
+            border-color: var(--theme-primary);
+            background: var(--theme-gradient);
+            color: #ffffff;
+        }
+
+        /* Модальные окна */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -800,6 +1024,28 @@
             transform: scale(0.97);
         }
 
+        .modal-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .modal-input-row input {
+            flex: 1;
+            background-color: var(--secondary-bg);
+        }
+
+        .modal-confirm {
+            background: var(--theme-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 13px;
+            padding: 0 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .modal-cancel {
             width: 100%;
             background: transparent;
@@ -812,7 +1058,6 @@
             cursor: pointer;
         }
 
-        /* Превью-окно карточки */
         .preview-img {
             width: 100%;
             border-radius: 16px;
@@ -844,15 +1089,24 @@
         </header>
 
         <div class="visualizer-card">
-            <div class="emoji-container" id="emojiContainer">
-                <div class="layer-bg" id="layerBg"></div>
-                <div class="layer-fill" id="layerFill"></div>
+            <div class="visual-stage">
+                <div class="emoji-container" id="emojiContainer">
+                    <div class="layer-bg" id="layerBg"></div>
+                    <div class="layer-fill" id="layerFill"></div>
+                </div>
+                <div class="ambient-fx" id="ambientFx"></div>
+                <div class="fx-layer" id="fxLayer"></div>
             </div>
+
             <div class="progress-info">
-                <div class="progress-numbers">
-                    <span id="currentOutput">0</span> / <span id="normValue">150</span> <span id="unitLabel">г</span>
+                <div class="progress-row-main">
+                    <div class="progress-numbers">
+                        <span id="currentOutput">0</span> / <span id="normValue">150</span> <span id="unitLabel">г</span>
+                    </div>
+                    <button class="btn-edit-norm" onclick="openNormModal()" title="Изменить норму">✏️ норма</button>
                 </div>
                 <div class="progress-status" id="statusText">Пока пусто. Пора перекусить!</div>
+                <div class="bio-pills" id="bioPills"></div>
             </div>
 
             <div class="social-row">
@@ -864,15 +1118,24 @@
 
         <div class="quick-add" id="quickAddContainer"></div>
 
-        <form class="input-group" onsubmit="handleAdd(event)">
-            <input type="text" id="itemName" placeholder="Что съели?" required>
-            <input type="number" id="itemAmount" placeholder="Граммы" min="1" max="5000" required>
-            <button type="submit" class="btn-add">+</button>
-        </form>
+        <div class="input-card">
+            <form class="input-group" onsubmit="handleAdd(event)">
+                <input type="text" id="itemName" placeholder="Что съели?" required>
+                <input type="number" id="itemAmount" placeholder="Граммы" min="1" max="5000" required>
+                <button type="submit" class="btn-add">+</button>
+            </form>
+            <div class="factor-row" id="factorRow"></div>
+        </div>
 
-        <button class="btn-flush" id="flushBtn" onclick="openFlushModal()" disabled>
-            🚽 Я посрал
-        </button>
+        <div class="flush-actions">
+            <button class="btn-flush" id="flushBtn" onclick="openFlushModal()" disabled>
+                🚽 Я посрал
+            </button>
+            <button class="btn-fact-flush" onclick="openFactFlushModal()">
+                <span>⚡ Сброс</span>
+                <span style="font-size:10.5px; opacity:0.75">по факту</span>
+            </button>
+        </div>
         <div class="flush-motivation hidden" id="flushMotivation"></div>
 
         <div class="history-header">
@@ -947,6 +1210,16 @@
         </div>
 
         <div class="settings-section">
+            <div class="toggle-row">
+                <div>
+                    <div class="settings-title" style="margin-bottom:2px">Эффекты переполнения</div>
+                    <div class="settings-desc" style="margin-bottom:0">Мушки 🪰, запах 💨 и капли пота 💦 при 100%+</div>
+                </div>
+                <button class="toggle-btn" id="ambientToggleBtn" onclick="toggleAmbientFx()">Вкл</button>
+            </div>
+        </div>
+
+        <div class="settings-section">
             <div class="settings-title">Цвет какашки</div>
             <div class="settings-desc">Новые цвета открываются за выполнение ачивок</div>
             <div class="option-grid" id="poopColorOptions"></div>
@@ -965,8 +1238,8 @@
         </div>
 
         <div class="settings-section">
-            <div class="settings-title">Символ вместо капли мочи</div>
-            <div class="settings-desc">Капля, стакан, туалет или бонусные символы за ачивки</div>
+            <div class="settings-title">Ёмкость / символ для мочи</div>
+            <div class="settings-desc">SVG-колба с волнами или классические символы</div>
             <div class="option-grid" id="peeSymbolOptions"></div>
         </div>
     </div>
@@ -978,6 +1251,32 @@
             <div class="modal-sub" id="modalSub">Выберите пункт перед сбросом и записью в журнал</div>
             <div class="rating-grid" id="ratingGrid"></div>
             <button class="modal-cancel" onclick="closeFlushModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО СБРОСА ПО ФАКТУ -->
+    <div class="modal-backdrop hidden" id="factModal" onclick="handleFactBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-title" id="factModalTitle">⚡ Сброс по факту</div>
+            <div class="modal-sub" id="factModalSub">Забыли записать еду или воду? Введите примерный объём на выходе:</div>
+            <div class="modal-input-row">
+                <input type="number" id="factVolumeInput" min="1" max="5000" placeholder="Например: 150">
+                <button class="modal-confirm" onclick="submitFactFlush()">Сбросить</button>
+            </div>
+            <button class="modal-cancel" onclick="closeFactModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИЗМЕНЕНИЯ НОРМЫ -->
+    <div class="modal-backdrop hidden" id="normModal" onclick="handleNormBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-title" id="normModalTitle">✏️ Суточная норма</div>
+            <div class="modal-sub" id="normModalSub">Настройте индивидуальную целевую норму для этого счётчика</div>
+            <div class="modal-input-row">
+                <input type="number" id="normVolumeInput" min="50" max="10000" placeholder="150">
+                <button class="modal-confirm" onclick="submitCustomNorm()">Сохранить</button>
+            </div>
+            <button class="modal-cancel" onclick="closeNormModal()">Отмена</button>
         </div>
     </div>
 
@@ -1090,6 +1389,7 @@
         ];
 
         const PEE_SYMBOLS = [
+            { id: 'flask', label: 'Колба 🌊', glyph: '🧪', isFlask: true, reqAch: null },
             { id: 'drop', label: 'Капля', glyph: '💧', reqAch: null },
             { id: 'glass', label: 'Стакан', glyph: '🥛', reqAch: null },
             { id: 'toilet', label: 'Туалет', glyph: '🚽', reqAch: null },
@@ -1102,11 +1402,47 @@
             { id: 'dark', label: 'Тёмная', icon: '🌙' }
         ];
 
+        // Коэффициенты переработки для продуктов и напитков
+        const FOOD_FACTORS = {
+            poop: [
+                { id: 'normal', label: '🍽️ Обычное (20%)', rate: 0.20, tag: 'Обычное', boost: false },
+                { id: 'fiber', label: '🥗 Клетчатка (35%)', rate: 0.35, tag: 'Клетчатка', boost: false },
+                { id: 'heavy', label: '🥩 Тяжёлое (15%)', rate: 0.15, tag: 'Тяжёлое', boost: false },
+                { id: 'turbo', label: '🌶️ Ускоритель (28%)', rate: 0.28, tag: 'Ускоритель 🌶️', boost: true }
+            ],
+            pee: [
+                { id: 'water', label: '💧 Обычное (75%)', rate: 0.75, tag: 'Обычное', boost: false },
+                { id: 'diuretic', label: '☕ Мочегонное (100%)', rate: 1.00, tag: 'Мочегонное ☕', boost: true },
+                { id: 'salty', label: '🧂 Солёное/задержка (40%)', rate: 0.40, tag: 'Задержка 🧂', boost: false }
+            ]
+        };
+
+        const FLUSH_PHRASES = {
+            poop: [
+                'Так держать! С освобождением, минус балласт 💩',
+                'Чистейший сброс! Кишечник передаёт спасибо и уважение 🫡',
+                'Ну всё, полегчало на пару кило, можно жить дальше 🚀',
+                'Ебать ты выдал базу, с облегчением, легенда 🏆',
+                'Сброс прошёл штатно, люк задраен, полёт нормальный 🚽',
+                'Красава! Организм перезагружен, дышится свободнее 🔥',
+                'Нихуя себе производительность, так держать, чемпион 💪',
+                'Минус груз — плюс к скорости передвижения по квартире ⚡'
+            ],
+            pee: [
+                'Так держать! С освобождением, клапаны продуты 💧',
+                'Мощный слив! Мочевой пузырь официально в отпуске 🏖️',
+                'Ебать облегчение, аж в глазах просветлело ✨',
+                'Красава, сбросил давление — теперь можно пить дальше 🚰',
+                'С облегчением! Гидравлика в полном порядке 🛠️',
+                'Нихуя себе напор, так держать, водохлёб 🌊',
+                'Бак пуст, походка снова лёгкая и уверенная 🚀'
+            ]
+        };
+
         const MODES = {
             poop: {
                 title: '💩 Калькулятор кала',
-                norm: 150,
-                conversion: 0.20,
+                defaultNorm: 150,
                 unit: 'г',
                 inputUnit: 'г еды',
                 inputVerb: 'Съедено',
@@ -1130,18 +1466,19 @@
                 flushKey: 'poop_flushes',
                 totalVolKey: 'poop_total_volume',
                 logKey: 'poop_flush_logs',
+                lastFlushTimeKey: 'poop_last_flush_ts',
+                normKey: 'poop_custom_norm',
                 presets: [
-                    { label: '☕ Кофе + бутер (200г)', name: '☕ Кофе с бутербродом', amount: 200 },
-                    { label: '🍲 Обед (450г)', name: '🍲 Плотный обед', amount: 450 },
-                    { label: '🌯 Шаурма (400г)', name: '🌯 Шаурма', amount: 400 },
-                    { label: '🥗 Салат (250г)', name: '🥗 Салат с овощами', amount: 250 },
-                    { label: '🍎 Перекус (150г)', name: '🍎 Перекус', amount: 150 }
+                    { label: '☕ Кофе + бутер (200г)', name: '☕ Кофе с бутербродом', amount: 200, factorId: 'turbo' },
+                    { label: '🥗 Овощи/клетчатка (250г)', name: '🥗 Салат с клетчаткой', amount: 250, factorId: 'fiber' },
+                    { label: '🍲 Обед (450г)', name: '🍲 Плотный обед', amount: 450, factorId: 'normal' },
+                    { label: '🥩 Мясо/фастфуд (400г)', name: '🥩 Тяжёлый перекус', amount: 400, factorId: 'heavy' },
+                    { label: '🌶️ Острое/кефир (300г)', name: '🌶️ Острое / кефир', amount: 300, factorId: 'turbo' }
                 ]
             },
             pee: {
                 title: '💧 Калькулятор мочи',
-                norm: 1500,
-                conversion: 0.75,
+                defaultNorm: 1500,
                 unit: 'мл',
                 inputUnit: 'мл жидкости',
                 inputVerb: 'Выпито',
@@ -1165,12 +1502,14 @@
                 flushKey: 'pee_flushes',
                 totalVolKey: 'pee_total_volume',
                 logKey: 'pee_flush_logs',
+                lastFlushTimeKey: 'pee_last_flush_ts',
+                normKey: 'pee_custom_norm',
                 presets: [
-                    { label: '🥛 Стакан воды (250мл)', name: '🥛 Стакан воды', amount: 250 },
-                    { label: '☕ Кофе / Чай (300мл)', name: '☕ Кофе / Чай', amount: 300 },
-                    { label: '🥤 Газировка / Сок (330мл)', name: '🥤 Газировка / Сок', amount: 330 },
-                    { label: '🍺 Пиво (500мл)', name: '🍺 Бокал пива', amount: 500 },
-                    { label: '🍲 Суп / Бульон (350мл)', name: '🍲 Тарелка супа', amount: 350 }
+                    { label: '🥛 Стакан воды (250мл)', name: '🥛 Стакан воды', amount: 250, factorId: 'water' },
+                    { label: '☕ Кофе / Чай (300мл)', name: '☕ Кофе / Чай', amount: 300, factorId: 'diuretic' },
+                    { label: '🍺 Пиво / энергетик (500мл)', name: '🍺 Мочегонный напиток', amount: 500, factorId: 'diuretic' },
+                    { label: '🥤 Газировка / Сок (330мл)', name: '🥤 Газировка / Сок', amount: 330, factorId: 'water' },
+                    { label: '🍜 Солёный бульон (350мл)', name: '🍜 Солёный суп/рамен', amount: 350, factorId: 'salty' }
                 ]
             }
         };
@@ -1186,7 +1525,13 @@
             poopColor: localStorage.getItem('bio_poop_color') || 'classic',
             poopHat: localStorage.getItem('bio_poop_hat') || 'none',
             poopFace: localStorage.getItem('bio_poop_face') || 'classic',
-            peeSymbol: localStorage.getItem('bio_pee_symbol') || 'drop'
+            peeSymbol: localStorage.getItem('bio_pee_symbol') || 'flask',
+            ambientFx: localStorage.getItem('bio_ambient_fx') !== 'false'
+        };
+
+        let selectedFactor = {
+            poop: 'normal',
+            pee: 'water'
         };
 
         let unlockedAch = JSON.parse(localStorage.getItem('bio_unlocked_ach') || '[]');
@@ -1198,25 +1543,29 @@
                 entries: JSON.parse(localStorage.getItem(MODES.poop.storageKey) || '[]'),
                 flushes: parseInt(localStorage.getItem(MODES.poop.flushKey) || '0', 10),
                 totalVolume: parseInt(localStorage.getItem(MODES.poop.totalVolKey) || '0', 10),
-                logs: JSON.parse(localStorage.getItem(MODES.poop.logKey) || '[]')
+                logs: JSON.parse(localStorage.getItem(MODES.poop.logKey) || '[]'),
+                lastFlushTs: parseInt(localStorage.getItem(MODES.poop.lastFlushTimeKey) || '0', 10),
+                norm: parseInt(localStorage.getItem(MODES.poop.normKey) || MODES.poop.defaultNorm, 10)
             },
             pee: {
                 entries: JSON.parse(localStorage.getItem(MODES.pee.storageKey) || '[]'),
                 flushes: parseInt(localStorage.getItem(MODES.pee.flushKey) || '0', 10),
                 totalVolume: parseInt(localStorage.getItem(MODES.pee.totalVolKey) || '0', 10),
-                logs: JSON.parse(localStorage.getItem(MODES.pee.logKey) || '[]')
+                logs: JSON.parse(localStorage.getItem(MODES.pee.logKey) || '[]'),
+                lastFlushTs: parseInt(localStorage.getItem(MODES.pee.lastFlushTimeKey) || '0', 10),
+                norm: parseInt(localStorage.getItem(MODES.pee.normKey) || MODES.pee.defaultNorm, 10)
             }
         };
 
-        // Состояние мини-игры
+        let pendingFactVolume = null;
+        let lastGeneratedCardDataUrl = '';
+
         let gameState = {
             mode: 'poop',
             targetVolume: 0,
             options: [],
             answered: false
         };
-
-        let lastGeneratedCardDataUrl = '';
 
         const trackerView = document.getElementById('trackerView');
         const gamesView = document.getElementById('gamesView');
@@ -1225,20 +1574,26 @@
         const layerBg = document.getElementById('layerBg');
         const layerFill = document.getElementById('layerFill');
         const emojiContainer = document.getElementById('emojiContainer');
+        const ambientFxEl = document.getElementById('ambientFx');
+        const fxLayerEl = document.getElementById('fxLayer');
         const currentOutputEl = document.getElementById('currentOutput');
         const normValueEl = document.getElementById('normValue');
         const unitLabelEl = document.getElementById('unitLabel');
         const statusTextEl = document.getElementById('statusText');
+        const bioPillsEl = document.getElementById('bioPills');
         const itemListEl = document.getElementById('itemList');
         const logListEl = document.getElementById('logList');
         const totalInputWeightEl = document.getElementById('totalInputWeight');
         const flushCountEl = document.getElementById('flushCount');
         const flushBtn = document.getElementById('flushBtn');
         const quickAddContainer = document.getElementById('quickAddContainer');
+        const factorRowEl = document.getElementById('factorRow');
         const itemNameInput = document.getElementById('itemName');
         const itemAmountInput = document.getElementById('itemAmount');
         const shareToastEl = document.getElementById('shareToast');
         const flushModal = document.getElementById('flushModal');
+        const factModal = document.getElementById('factModal');
+        const normModal = document.getElementById('normModal');
         const cardModal = document.getElementById('cardModal');
 
         function haptic(type = 'light') {
@@ -1263,12 +1618,27 @@
             }, 3000);
         }
 
+        function spawnAddParticles(tab) {
+            const icons = tab === 'poop' ? ['✨', '💨', '💩'] : ['🫧', '💧', '✨'];
+            for (let i = 0; i < 4; i++) {
+                const span = document.createElement('span');
+                span.className = 'fx-particle';
+                span.textContent = icons[i % icons.length];
+                span.style.left = `${24 + Math.random() * 110}px`;
+                span.style.animationDelay = `${i * 0.08}s`;
+                fxLayerEl.appendChild(span);
+                setTimeout(() => span.remove(), 1250);
+            }
+        }
+
         function saveState(tab) {
             const cfg = MODES[tab];
             localStorage.setItem(cfg.storageKey, JSON.stringify(state[tab].entries));
             localStorage.setItem(cfg.flushKey, state[tab].flushes.toString());
             localStorage.setItem(cfg.totalVolKey, state[tab].totalVolume.toString());
             localStorage.setItem(cfg.logKey, JSON.stringify(state[tab].logs));
+            localStorage.setItem(cfg.lastFlushTimeKey, state[tab].lastFlushTs.toString());
+            localStorage.setItem(cfg.normKey, state[tab].norm.toString());
             localStorage.setItem('bio_unlocked_ach', JSON.stringify(unlockedAch));
             localStorage.setItem('bio_rated_count', ratedCount.toString());
             localStorage.setItem('bio_game_wins', gameWins.toString());
@@ -1280,6 +1650,7 @@
             localStorage.setItem('bio_poop_hat', prefs.poopHat);
             localStorage.setItem('bio_poop_face', prefs.poopFace);
             localStorage.setItem('bio_pee_symbol', prefs.peeSymbol);
+            localStorage.setItem('bio_ambient_fx', prefs.ambientFx.toString());
         }
 
         function applyTheme() {
@@ -1328,7 +1699,7 @@
         function evaluateLiveAchievements(tab) {
             const totalInput = state[tab].entries.reduce((s, i) => s + i.amount, 0);
             const totalOutput = state[tab].entries.reduce((s, i) => s + i.output, 0);
-            const rawPercent = (totalOutput / MODES[tab].norm) * 100;
+            const rawPercent = (totalOutput / state[tab].norm) * 100;
 
             if (rawPercent >= 150) grantAch('overfill');
             if (tab === 'pee' && totalInput >= 1500) grantAch('hydra');
@@ -1337,7 +1708,7 @@
 
         function evaluateFlushAchievements(tab, outputAtFlush) {
             const totalFlushes = state.poop.flushes + state.pee.flushes;
-            const exactPercent = (outputAtFlush / MODES[tab].norm) * 100;
+            const exactPercent = (outputAtFlush / state[tab].norm) * 100;
 
             if (totalFlushes >= 1) grantAch('first_flush');
             if (exactPercent >= 95 && exactPercent <= 105) grantAch('sniper');
@@ -1420,6 +1791,51 @@
             `;
         }
 
+        // Векторная мерная колба с анимированной волной жидкости
+        function buildPeeFlaskSvg(isFilledLayer = false, uid = 'main') {
+            const clipId = `flaskClip_${uid}_${isFilledLayer ? 'fill' : 'bg'}`;
+            const liquidColor = isFilledLayer ? '#f59e0b' : '#9ca3af';
+            const waveHighlight = isFilledLayer ? '#fbbf24' : '#d1d5db';
+
+            return `
+                <svg class="flask-svg" viewBox="0 0 112 116" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="${clipId}">
+                            <path d="M 42 18 L 70 18 L 70 36 L 86 78 C 90 90, 82 102, 68 102 L 44 102 C 30 102, 22 90, 26 78 L 42 36 Z"/>
+                        </clipPath>
+                    </defs>
+
+                    <g clip-path="url(#${clipId})">
+                        <rect x="0" y="16" width="112" height="92" fill="${liquidColor}"/>
+                        <g class="liquid-wave-group">
+                            <path d="M -56 22 Q -42 15, -28 22 T 0 22 T 28 22 T 56 22 T 84 22 T 112 22 T 140 22 T 168 22 L 168 112 L -56 112 Z"
+                                  fill="${waveHighlight}" opacity="0.55"/>
+                        </g>
+                    </g>
+
+                    <!-- Стеклянный контур колбы -->
+                    <path d="M 42 18 L 70 18 L 70 36 L 86 78 C 90 90, 82 102, 68 102 L 44 102 C 30 102, 22 90, 26 78 L 42 36 Z"
+                          fill="none" stroke="${isFilledLayer ? '#b45309' : '#6b7280'}" stroke-width="3.5" stroke-linejoin="round"/>
+                    <rect x="38" y="12" width="36" height="6" rx="3" fill="${isFilledLayer ? '#d97706' : '#6b7280'}"/>
+
+                    <!-- Мерные деления -->
+                    <line x1="48" y1="54" x2="60" y2="54" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                    <line x1="45" y1="70" x2="62" y2="70" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                    <line x1="42" y1="86" x2="64" y2="86" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+            `;
+        }
+
+        function formatElapsedSince(ts) {
+            if (!ts || ts <= 0) return 'Ещё не было сбросов';
+            const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+            if (diffMin < 1) return 'Только что';
+            const hours = Math.floor(diffMin / 60);
+            const mins = diffMin % 60;
+            if (hours === 0) return `${mins} мин назад`;
+            return `${hours} ч ${mins} мин назад`;
+        }
+
         function switchTab(tab) {
             if (activeTab === tab) return;
             activeTab = tab;
@@ -1444,19 +1860,36 @@
             render();
         }
 
-        function addEntry(name, amount) {
+        function toggleAmbientFx() {
+            prefs.ambientFx = !prefs.ambientFx;
+            savePrefs();
+            haptic('selection');
+            renderSettings();
+        }
+
+        function selectFactor(factorId) {
+            selectedFactor[lastTrackerTab] = factorId;
+            haptic('selection');
+            renderFactorRow();
+        }
+
+        function addEntry(name, amount, customFactorId = null) {
             const tab = lastTrackerTab;
-            const cfg = MODES[tab];
-            const output = Math.max(1, Math.round(amount * cfg.conversion));
+            const factorId = customFactorId || selectedFactor[tab];
+            const factorObj = FOOD_FACTORS[tab].find(f => f.id === factorId) || FOOD_FACTORS[tab][0];
+            const output = Math.max(1, Math.round(amount * factorObj.rate));
 
             state[tab].entries.unshift({
                 id: Date.now(),
                 name: name.trim(),
                 amount: Number(amount),
-                output
+                output,
+                factorTag: factorObj.tag,
+                isBoost: factorObj.boost
             });
 
             evaluateLiveAchievements(tab);
+            spawnAddParticles(tab);
             haptic('medium');
             saveState(tab);
             render();
@@ -1486,8 +1919,40 @@
         function openFlushModal() {
             const tab = lastTrackerTab;
             if (state[tab].entries.length === 0) return;
-            const cfg = MODES[tab];
+            pendingFactVolume = null;
+            showRatingSheet(tab);
+        }
 
+        function openFactFlushModal() {
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
+            document.getElementById('factModalTitle').textContent = `⚡ Сброс по факту (${cfg.unit})`;
+            document.getElementById('factModalSub').textContent = `Забыли записать еду или воду? Введите примерный выход в ${cfg.unit}:`;
+            const inp = document.getElementById('factVolumeInput');
+            inp.value = tab === 'poop' ? '150' : '300';
+            haptic('light');
+            factModal.classList.remove('hidden');
+            setTimeout(() => inp.focus(), 50);
+        }
+
+        function closeFactModal() {
+            factModal.classList.add('hidden');
+        }
+
+        function handleFactBackdropClick(e) {
+            if (e.target === factModal) closeFactModal();
+        }
+
+        function submitFactFlush() {
+            const val = parseInt(document.getElementById('factVolumeInput').value, 10);
+            if (isNaN(val) || val <= 0) return;
+            pendingFactVolume = val;
+            closeFactModal();
+            showRatingSheet(lastTrackerTab);
+        }
+
+        function showRatingSheet(tab) {
+            const cfg = MODES[tab];
             document.getElementById('modalTitle').textContent = cfg.modalTitle;
             document.getElementById('modalSub').textContent = cfg.modalSub;
             document.getElementById('ratingGrid').innerHTML = cfg.ratings.map(r => `
@@ -1503,40 +1968,48 @@
 
         function closeFlushModal() {
             flushModal.classList.add('hidden');
+            pendingFactVolume = null;
         }
 
         function handleBackdropClick(e) {
             if (e.target === flushModal) closeFlushModal();
         }
 
-        const FLUSH_PHRASES = {
-            poop: [
-                'Так держать! С освобождением, минус балласт 💩',
-                'Чистейший сброс! Кишечник передаёт спасибо и уважение 🫡',
-                'Ну всё, полегчало на пару кило, можно жить дальше 🚀',
-                'Ебать ты выдал базу, с облегчением, легенда 🏆',
-                'Сброс прошёл штатно, люк задраен, полёт нормальный 🚽',
-                'Красава! Организм перезагружен, дышится свободнее 🔥',
-                'Нихуя себе производительность, так держать, чемпион 💪',
-                'Минус груз — плюс к скорости передвижения по квартире ⚡'
-            ],
-            pee: [
-                'Так держать! С освобождением, клапаны продуты 💧',
-                'Мощный слив! Мочевой пузырь официально в отпуске 🏖️',
-                'Ебать облегчение, аж в глазах просветлело ✨',
-                'Красава, сбросил давление — теперь можно пить дальше 🚰',
-                'С облегчением! Гидравлика в полном порядке 🛠️',
-                'Нихуя себе напор, так держать, водохлёб 🌊',
-                'Бак пуст, походка снова лёгкая и уверенная 🚀'
-            ]
-        };
+        function openNormModal() {
+            const tab = lastTrackerTab;
+            const cfg = MODES[tab];
+            document.getElementById('normModalTitle').textContent = `✏️ Норма (${cfg.unit})`;
+            document.getElementById('normModalSub').textContent = `По умолчанию: ${cfg.defaultNorm} ${cfg.unit}. Укажите свою цель:`;
+            const inp = document.getElementById('normVolumeInput');
+            inp.value = state[tab].norm;
+            haptic('light');
+            normModal.classList.remove('hidden');
+            setTimeout(() => inp.focus(), 50);
+        }
 
-        let lastMotivationText = '';
+        function closeNormModal() {
+            normModal.classList.add('hidden');
+        }
+
+        function handleNormBackdropClick(e) {
+            if (e.target === normModal) closeNormModal();
+        }
+
+        function submitCustomNorm() {
+            const tab = lastTrackerTab;
+            const val = parseInt(document.getElementById('normVolumeInput').value, 10);
+            if (isNaN(val) || val < 20) return;
+            state[tab].norm = val;
+            saveState(tab);
+            closeNormModal();
+            haptic('success');
+            showToast(`Новая норма: ${val} ${MODES[tab].unit}`);
+            render();
+        }
 
         function showFlushMotivation(tab) {
             const list = FLUSH_PHRASES[tab] || FLUSH_PHRASES.poop;
             const phrase = list[Math.floor(Math.random() * list.length)];
-            lastMotivationText = phrase;
             const el = document.getElementById('flushMotivation');
             if (el) {
                 el.textContent = phrase;
@@ -1548,8 +2021,12 @@
             const tab = lastTrackerTab;
             const cfg = MODES[tab];
             const data = state[tab];
-            const outputAtFlush = data.entries.reduce((sum, i) => sum + i.output, 0);
+            const isFact = pendingFactVolume !== null;
+            const outputAtFlush = isFact
+                ? pendingFactVolume
+                : data.entries.reduce((sum, i) => sum + i.output, 0);
 
+            pendingFactVolume = null;
             closeFlushModal();
             haptic('success');
             emojiContainer.classList.remove('shake');
@@ -1564,15 +2041,18 @@
                 output: outputAtFlush,
                 unit: cfg.unit,
                 icon,
-                label,
+                label: isFact ? `${label} • по факту` : label,
                 time: timeStr
             });
             data.logs = data.logs.slice(0, 10);
 
             setTimeout(() => {
-                data.entries = [];
+                if (!isFact) {
+                    data.entries = [];
+                }
                 data.flushes += 1;
                 data.totalVolume += outputAtFlush;
+                data.lastFlushTs = Date.now();
                 evaluateFlushAchievements(tab, outputAtFlush);
                 saveState(tab);
                 emojiContainer.classList.remove('flush');
@@ -1581,7 +2061,6 @@
             }, 600);
         }
 
-        // Текст для кнопки Поделиться по запросу пользователя
         function getShareText() {
             const poopCurrent = state.poop.entries.reduce((s, i) => s + i.output, 0);
             const peeCurrent = state.pee.entries.reduce((s, i) => s + i.output, 0);
@@ -1604,7 +2083,6 @@
             }
         }
 
-        // Исправленная генерация карточки (совместимая с мобильным WebView)
         function drawRoundedRect(ctx, x, y, w, h, r) {
             ctx.beginPath();
             ctx.moveTo(x + r, y);
@@ -1624,7 +2102,7 @@
             const cfg = MODES[tab];
             const data = state[tab];
             const totalOutput = data.entries.reduce((s, i) => s + i.output, 0);
-            const rawPercent = Math.round((totalOutput / cfg.norm) * 100);
+            const rawPercent = Math.round((totalOutput / data.norm) * 100);
             const colorObj = getPoopColorObj();
             const hatObj = getPoopHatObj();
             const symbol = tab === 'poop' ? '💩' : getPeeSymbolObj().glyph;
@@ -1670,7 +2148,7 @@
             ctx.fillText(tab === 'poop' ? 'КАЛЬКУЛЯТОР КАЛА' : 'КАЛЬКУЛЯТОР МОЧИ', 265, 120);
 
             ctx.font = 'bold 52px sans-serif';
-            ctx.fillText(`${totalOutput} / ${cfg.norm} ${cfg.unit} (${rawPercent}%)`, 265, 205);
+            ctx.fillText(`${totalOutput} / ${data.norm} ${cfg.unit} (${rawPercent}%)`, 265, 205);
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
             ctx.font = '25px sans-serif';
@@ -1706,7 +2184,6 @@
             if (e.target === cardModal) closeCardModal();
         }
 
-        // Логика мини-игры «Угадай объём»
         function setGameMode(mode) {
             gameState.mode = mode;
             haptic('selection');
@@ -1715,9 +2192,9 @@
 
         function startNewGameRound() {
             const mode = gameState.mode;
-            const norm = MODES[mode].norm;
+            const norm = state[mode].norm;
             const step = mode === 'poop' ? 15 : 150;
-            const maxUnits = Math.round((norm * 1.4) / step);
+            const maxUnits = Math.max(4, Math.round((norm * 1.4) / step));
             const randomStep = Math.floor(Math.random() * (maxUnits - 1)) + 1;
             const target = randomStep * step;
 
@@ -1779,6 +2256,7 @@
         function renderGames() {
             const mode = gameState.mode;
             const cfg = MODES[mode];
+            const norm = state[mode].norm;
             const poopColor = getPoopColorObj();
             const poopHat = getPoopHatObj();
             const peeSymbol = getPeeSymbolObj();
@@ -1793,15 +2271,18 @@
             if (mode === 'poop') {
                 gBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace, poopHat.id, false);
                 gFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace, poopHat.id, poopColor.rainbow);
+            } else if (peeSymbol.isFlask) {
+                gBg.innerHTML = buildPeeFlaskSvg(false, 'game');
+                gFill.innerHTML = buildPeeFlaskSvg(true, 'game');
             } else {
                 gBg.innerHTML = `<span class="emoji-glyph" style="font-size:96px">${peeSymbol.glyph}</span>`;
                 gFill.innerHTML = `<span class="emoji-glyph" style="font-size:96px">${peeSymbol.glyph}</span>`;
             }
 
-            const pct = Math.min(100, Math.round((gameState.targetVolume / cfg.norm) * 100));
+            const pct = Math.min(100, Math.round((gameState.targetVolume / norm) * 100));
             gFill.style.clipPath = `inset(${100 - pct}% 0 0 0)`;
 
-            document.getElementById('gameHintText').textContent = `Суточная норма: ${cfg.norm} ${cfg.unit}. Сколько здесь?`;
+            document.getElementById('gameHintText').textContent = `Суточная норма: ${norm} ${cfg.unit}. Сколько здесь?`;
             document.getElementById('gameResultText').textContent = '';
             document.getElementById('nextRoundBtn').classList.add('hidden');
 
@@ -1816,6 +2297,16 @@
             const div = document.createElement('div');
             div.textContent = str;
             return div.innerHTML;
+        }
+
+        function renderFactorRow() {
+            const tab = lastTrackerTab;
+            const activeId = selectedFactor[tab];
+            factorRowEl.innerHTML = FOOD_FACTORS[tab].map(f => `
+                <button type="button" class="factor-chip ${f.id === activeId ? 'active' : ''}" onclick="selectFactor('${f.id}')">
+                    ${f.label}
+                </button>
+            `).join('');
         }
 
         function renderAchievements() {
@@ -1850,6 +2341,10 @@
                     <span>${t.label}</span>
                 </button>
             `).join('');
+
+            const ambBtn = document.getElementById('ambientToggleBtn');
+            ambBtn.textContent = prefs.ambientFx ? 'Вкл' : 'Выкл';
+            ambBtn.classList.toggle('on', prefs.ambientFx);
 
             document.getElementById('poopColorOptions').innerHTML = POOP_COLORS.map(c => {
                 const unlocked = isItemUnlocked(c.reqAch);
@@ -1953,12 +2448,15 @@
             if (modeKey === 'poop') {
                 layerBg.innerHTML = buildPoopSvg('#9ca3af', '#6b7280', prefs.poopFace, poopHat.id, false);
                 layerFill.innerHTML = buildPoopSvg(poopColor.hex, poopColor.dark, prefs.poopFace, poopHat.id, poopColor.rainbow);
+            } else if (peeSymbol.isFlask) {
+                layerBg.innerHTML = buildPeeFlaskSvg(false, 'main');
+                layerFill.innerHTML = buildPeeFlaskSvg(true, 'main');
             } else {
                 layerBg.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
                 layerFill.innerHTML = `<span class="emoji-glyph">${peeSymbol.glyph}</span>`;
             }
 
-            normValueEl.textContent = cfg.norm;
+            normValueEl.textContent = data.norm;
             unitLabelEl.textContent = cfg.unit;
             itemNameInput.placeholder = cfg.namePlaceholder;
             itemAmountInput.placeholder = cfg.amountPlaceholder;
@@ -1966,20 +2464,40 @@
             document.getElementById('historyLabel').textContent = cfg.historyLabel;
 
             quickAddContainer.innerHTML = cfg.presets.map(p => `
-                <button class="chip" onclick="addEntry('${escapeHtml(p.name)}', ${p.amount})">${p.label}</button>
+                <button class="chip" onclick="addEntry('${escapeHtml(p.name)}', ${p.amount}, '${p.factorId}')">${p.label}</button>
             `).join('');
+
+            renderFactorRow();
 
             const totalInput = data.entries.reduce((sum, item) => sum + item.amount, 0);
             const totalOutput = data.entries.reduce((sum, item) => sum + item.output, 0);
-            const percent = Math.min(100, Math.round((totalOutput / cfg.norm) * 100));
+            const percent = Math.min(100, Math.round((totalOutput / data.norm) * 100));
 
             const insetTop = 100 - percent;
             layerFill.style.clipPath = `inset(${insetTop}% 0 0 0)`;
 
-            if (totalOutput >= cfg.norm) {
+            if (totalOutput >= data.norm) {
                 emojiContainer.classList.add('shake');
             } else {
                 emojiContainer.classList.remove('shake');
+            }
+
+            // Эффекты переполнения (мушки, запах, капли пота)
+            if (prefs.ambientFx && totalOutput >= data.norm) {
+                if (modeKey === 'poop') {
+                    ambientFxEl.innerHTML = `
+                        <span class="ambient-item fly-1">🪰</span>
+                        <span class="ambient-item fly-2">🪰</span>
+                        <span class="ambient-item stink-1">💨</span>
+                    `;
+                } else {
+                    ambientFxEl.innerHTML = `
+                        <span class="ambient-item sweat-1">💦</span>
+                        <span class="ambient-item sweat-2">💦</span>
+                    `;
+                }
+            } else {
+                ambientFxEl.innerHTML = '';
             }
 
             currentOutputEl.textContent = totalOutput;
@@ -2001,6 +2519,26 @@
                 statusTextEl.className = 'progress-status warning';
             }
 
+            // Живые индикаторы: таймер + связка гидратации + ускорители
+            const pills = [];
+            pills.push(`<span class="bio-pill">⏱️ С прошлого раза: ${formatElapsedSince(data.lastFlushTs)}</span>`);
+
+            const hasBoost = data.entries.some(e => e.isBoost);
+            if (hasBoost) {
+                pills.push(`<span class="bio-pill boost">${modeKey === 'poop' ? '🌶️ Есть ускоритель!' : '☕ Мочегонный эффект!'}</span>`);
+            }
+
+            if (modeKey === 'poop') {
+                const peeWaterToday = state.pee.totalVolume + state.pee.entries.reduce((s, i) => s + i.amount, 0);
+                if (peeWaterToday < 500) {
+                    pills.push(`<span class="bio-pill alert">💧 Мало воды (${peeWaterToday} мл) — риск запора</span>`);
+                } else {
+                    pills.push(`<span class="bio-pill good">💧 Водный баланс ОК (${peeWaterToday} мл)</span>`);
+                }
+            }
+
+            bioPillsEl.innerHTML = pills.join('');
+
             if (data.entries.length === 0) {
                 itemListEl.innerHTML = '<li class="empty-state">Записей пока нет</li>';
             } else {
@@ -2008,7 +2546,7 @@
                     <li class="list-item">
                         <div>
                             <div class="item-name">${escapeHtml(item.name)}</div>
-                            <div class="item-meta">${cfg.inputVerb}: ${item.amount} ${cfg.unit}</div>
+                            <div class="item-meta">${cfg.inputVerb}: ${item.amount} ${cfg.unit}${item.factorTag ? ` • ${escapeHtml(item.factorTag)}` : ''}</div>
                         </div>
                         <div class="item-right">
                             <span class="item-yield">+${item.output} ${cfg.unit} ${activeSymbolGlyph}</span>
@@ -2034,6 +2572,13 @@
                 `).join('');
             }
         }
+
+        // Обновляем таймер раз в минуту
+        setInterval(() => {
+            if (activeTab === 'poop' || activeTab === 'pee') {
+                render();
+            }
+        }, 60000);
 
         render();
     </script>
